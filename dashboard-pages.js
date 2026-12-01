@@ -166,7 +166,7 @@ function renderMyReport(report, model, grades) {
           </tr>`).join('');
   const body = `<div class="card">
       <h1>${esc(st.name || st.id)}</h1>
-      <p class="muted">รหัส ${esc(st.id)} · ${esc(st.section)}</p>
+      <p class="muted"><strong>เลขที่ ${st.no}</strong> · รหัส ${esc(st.id)} · ${esc(st.section)}</p>
       ${statsBlock(report)}
       <p class="muted">เข้าเรียน ${report.percent == null ? '-' : report.percent + '%'} · สาย ${report.counts.late} ครั้ง คิดเป็นขาด ${report.lateAsAbsent} ครั้ง</p>
     </div>
@@ -305,7 +305,8 @@ function renderTeacherDashboard(model, sectionName, flash) {
     }).join('');
     const matrix = rep.reports.map(r => `
           <tr>
-            <td class="sticky-col">${esc(r.student.id)}</td>
+            <td class="sticky-col num"><strong>${r.student.no}</strong></td>
+            <td>${esc(r.student.id)}</td>
             <td>${esc(r.student.name)}</td>
             ${r.rows.map(x => `<td class="num edit-cell" data-date="${x.session.date}" data-id="${esc(r.student.id)}" data-name="${esc(r.student.name)}"
                 data-status="${x.status}" data-adjusted="${x.adjusted ? '1' : ''}" data-note="${esc(x.adjusted ? x.note : '')}"
@@ -360,7 +361,7 @@ function renderTeacherDashboard(model, sectionName, flash) {
       <h2>รายบุคคล</h2>
       <p class="muted" style="margin-bottom:10px">คลิกช่องของนักศึกษาเพื่อแก้สถานะ (มา / สาย / กิจกรรม / ขาด) · ช่องที่มีกรอบคือช่องที่อาจารย์แก้แล้ว</p>
       ${rep.reports.length ? `<div class="scroll"><table id="matrix">
-        <thead><tr><th class="sticky-col">รหัส</th><th>ชื่อ-นามสกุล</th>${head}
+        <thead><tr><th class="sticky-col num">เลขที่</th><th>รหัส</th><th>ชื่อ-นามสกุล</th>${head}
           <th class="num">มา</th><th class="num">สาย</th><th class="num">กิจกรรม</th><th class="num">ขาด</th><th class="num">ขาดรวม</th><th class="num">%</th></tr></thead>
         <tbody>${matrix}</tbody>
       </table></div>
@@ -510,13 +511,13 @@ function csvCell(v) {
 
 function renderSectionCsv(model, section) {
   const rep = model.sectionReport(section);
-  const header = ['Section', 'StudentID', 'Name',
+  const header = ['Section', 'No.', 'StudentID', 'Name',
     ...rep.sessions.map(s => s.date),
     'มา', 'สาย', 'กิจกรรม', 'ขาด', 'สายคิดเป็นขาด', 'ขาดรวม', 'เข้าเรียน %'];
   const lines = [header];
   rep.reports.forEach(r => {
     lines.push([
-      section, r.student.id, r.student.name,
+      section, r.student.no, r.student.id, r.student.name,
       ...r.rows.map(x => STATUS[x.status].label + (x.scan ? ` ${fmtTime(x.scan.minutes)}` : '')),
       r.counts.present, r.counts.late, r.counts.activity, r.counts.absent,
       r.lateAsAbsent, r.totalAbsent, r.percent == null ? '' : r.percent

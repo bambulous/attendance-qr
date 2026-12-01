@@ -8,6 +8,7 @@ const { itemLabels, visKey, isBlank, f2 } = require('./grades');
 function rowPayload(r) {
   return {
     id: r.student.id,
+    no: r.student.no,
     name: r.student.name,
     rec: r.rec,
     calc: {
@@ -113,7 +114,7 @@ function renderGradesPage(model, cfg, view, flash) {
 
   const table = `<div class="card">
       <div class="toolbar" style="margin-bottom:12px">
-        <input type="search" id="gradeSearch" placeholder="ค้นหารหัสหรือชื่อ" style="max-width:280px;margin:0">
+        <input type="search" id="gradeSearch" placeholder="ค้นหาเลขที่ รหัส หรือชื่อ" style="max-width:280px;margin:0">
         <span id="saveStatus" class="save-status">บันทึกอัตโนมัติเมื่อออกจากช่อง</span>
       </div>
       <p class="muted" style="margin-bottom:10px">ช่องว่าง = ยังไม่ได้บันทึก (ต่างจาก 0) ·
@@ -122,7 +123,7 @@ function renderGradesPage(model, cfg, view, flash) {
       <div class="grid-wrap">
         <table class="grid" id="gradeGrid">
           <thead><tr>
-            <th class="sc1">รหัส</th><th class="sc2">ชื่อ-นามสกุล</th>
+            <th class="sc0">เลขที่</th><th class="sc1">รหัส</th><th class="sc2">ชื่อ-นามสกุล</th>
             ${head1}
             ${scheme.gridParts.map(g => `<th class="num w">${esc(g.label)}<div class="mx">/${g.max}</div></th>`).join('')}
             <th class="num w uni">เก็บ<div class="mx">/${scheme.uniMax.coursework}</div></th>
@@ -150,10 +151,11 @@ function renderGradesPage(model, cfg, view, flash) {
     table.grid th, table.grid td { padding:4px 6px; border-bottom:1px solid #eef0f3; background:white; }
     table.grid th { position:sticky; top:0; z-index:2; background:#fafbfc; text-align:center; }
     table.grid .mx { font-weight:400; font-size:0.72rem; color:#9ca3af; }
-    .sc1, .sc2 { position:sticky; z-index:1; background:white; text-align:left !important; }
-    .sc1 { left:0; min-width:120px; }
-    .sc2 { left:120px; min-width:190px; border-right:2px solid #e5e7eb !important; }
-    th.sc1, th.sc2 { z-index:3; background:#fafbfc; }
+    .sc0, .sc1, .sc2 { position:sticky; z-index:1; background:white; text-align:left !important; }
+    .sc0 { left:0; width:52px; min-width:52px; max-width:52px; text-align:center !important; font-weight:700; }
+    .sc1 { left:52px; min-width:120px; }
+    .sc2 { left:172px; min-width:190px; border-right:2px solid #e5e7eb !important; }
+    table.grid th.sc0, table.grid th.sc1, table.grid th.sc2 { z-index:4; background:#fafbfc; }
     .sc2 a { color:#1e3a5f; text-decoration:none; cursor:pointer; }
     .sc2 a:hover { text-decoration:underline; }
     table.grid input, table.grid select { width:62px; padding:5px 4px; margin:0; font-size:0.88rem; text-align:center;
@@ -238,7 +240,7 @@ function renderGradesPage(model, cfg, view, flash) {
     }
 
     function rowHtml(r) {
-      return '<tr data-row="' + esc(r.id) + '"><td class="sc1">' + esc(r.id) + '</td>' +
+      return '<tr data-row="' + esc(r.id) + '"><td class="sc0">' + r.no + '</td><td class="sc1">' + esc(r.id) + '</td>' +
         '<td class="sc2"><a data-detail="' + esc(r.id) + '">' + esc(r.name) + '</a></td>' +
         defs.map(d => '<td>' + cellHtml(r, d) + '</td>').join('') + calcHtml(r) + '</tr>';
     }
@@ -250,7 +252,7 @@ function renderGradesPage(model, cfg, view, flash) {
       const tr = tbody.querySelector('tr[data-row="' + CSS.escape(id) + '"]');
       if (!tr) return;
       const cells = tr.children;
-      const n = 2 + defs.length;
+      const n = 3 + defs.length;
       while (tr.children.length > n) tr.removeChild(tr.lastChild);
       tr.insertAdjacentHTML('beforeend', calcHtml(byId[id]));
       const att = tr.querySelector('[data-field="attendance_override"]');
@@ -482,7 +484,7 @@ function renderGradesPage(model, cfg, view, flash) {
       const q = e.target.value.trim().toLowerCase();
       tbody.querySelectorAll('tr[data-row]').forEach(tr => {
         const r = byId[tr.dataset.row];
-        tr.hidden = q && !(r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q));
+        tr.hidden = q && !(r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || String(r.no) === q);
       });
     });
 
@@ -493,7 +495,7 @@ function renderGradesPage(model, cfg, view, flash) {
       if (!a) return;
       const r = byId[a.dataset.detail], c = r.calc;
       document.getElementById('detailBox').innerHTML =
-        '<h2>' + esc(r.name) + '</h2><p class="muted" style="margin-bottom:12px">รหัส ' + esc(r.id) + ' · ' +
+        '<h2>' + esc(r.name) + '</h2><p class="muted" style="margin-bottom:12px">เลขที่ ' + r.no + ' · รหัส ' + esc(r.id) + ' · ' +
         (c.complete ? 'กรอกครบแล้ว' : 'ผลชั่วคราว ยังไม่กรอก ' + c.missing.length + ' ช่อง') + '</p>' +
         '<table><thead><tr><th>รายการ</th><th>คะแนนดิบ</th><th class="num">ถ่วงน้ำหนัก</th></tr></thead><tbody>' +
         c.parts.map(p => '<tr><td>' + esc(p.label) + '</td><td>' + esc(p.raw) + '</td><td class="num">' + f2(p.weighted) + ' / ' + p.max + '</td></tr>').join('') +
@@ -525,7 +527,7 @@ function exportRows(view, cfg) {
   const defs = scheme.fields(cfg).filter(d => d.key !== 'attendance_override');
   const labels = itemLabels(scheme, cfg);
   const sample = view.rows[0] ? view.rows[0].calc.parts : scheme.compute({}, null, cfg).parts;
-  const header = ['StudentID', 'Name', 'เข้าเรียน (10)',
+  const header = ['No.', 'StudentID', 'Name', 'เข้าเรียน (10)',
     ...defs.map(d => `${d.label}${d.max ? ` (${d.max})` : ''}`),
     ...sample.map(p => `W ${p.label} (${p.max})`),
     `คะแนนเก็บ (${scheme.uniMax.coursework})`, `สอบกลางภาค (${scheme.uniMax.midterm})`, `สอบปลายภาค (${scheme.uniMax.final})`,
@@ -537,7 +539,7 @@ function exportRows(view, cfg) {
       ? (rec[d.key] === 'done' ? 'ทำแล้ว' : rec[d.key] === 'not_done' ? 'ไม่ได้ทำ' : '')
       : (isBlank(rec[d.key]) ? '' : rec[d.key]));
     return [
-      r.student.id, r.student.name, num(c.attendance),
+      r.student.no, r.student.id, r.student.name, num(c.attendance),
       ...defs.map(val),
       ...c.parts.map(p => num(p.weighted)),
       c.uni.coursework, c.uni.midterm, c.uni.final, num(c.total),
@@ -550,8 +552,8 @@ function exportRows(view, cfg) {
 
 function gradesXlsx(view, cfg) {
   const ws = XLSX.utils.aoa_to_sheet(exportRows(view, cfg));
-  ws['!cols'] = [{ wch: 14 }, { wch: 28 }];
-  ws['!freeze'] = { xSplit: 2, ySplit: 1 };
+  ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 28 }];
+  ws['!freeze'] = { xSplit: 3, ySplit: 1 };
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, view.section.slice(0, 31));
   return XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });

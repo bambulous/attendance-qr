@@ -579,6 +579,12 @@ function buildModel(raw, nowMs) {
     studentById[id] = st;
     students.push(st);
   });
+  // Running number (เลขที่) within each section, ordered by student ID.
+  const bySection = {};
+  students.forEach(st => { (bySection[st.section] = bySection[st.section] || []).push(st); });
+  Object.values(bySection).forEach(list => {
+    list.sort((a, b) => a.id.localeCompare(b.id)).forEach((st, i) => { st.no = i + 1; });
+  });
 
   // Check-ins
   const errors = [];
