@@ -320,9 +320,10 @@ app.post('/my', async (req, res) => {
   if (cfg.visible.size && cfg.sections.includes(student.section)) {
     try {
       const records = await gradeStore.load();
+      const scheme = grades.schemeFor(student.section);
       const rec = gradeStore.get(records, cfg.term, student.section, student.id);
-      const calc = grades.computeGrade(rec, model.studentReport(student), cfg);
-      gradeInfo = { items: gradePages.studentGradeItems(rec, calc, cfg) };
+      const calc = scheme.compute(rec, model.studentReport(student), cfg);
+      gradeInfo = { items: grades.studentGradeItems(scheme, rec, calc, cfg) };
     } catch (err) {
       console.error('Grade load error:', err.message);
     }
@@ -459,7 +460,7 @@ app.post('/teacher/grades/save', async (req, res) => {
   const section = req.body && req.body.section;
   if (!cfg.sections.includes(section)) return res.status(400).json({ error: 'กลุ่มเรียนนี้ไม่ได้ใช้ระบบคะแนน' });
   const changes = Array.isArray(req.body.changes) ? req.body.changes.slice(0, 2000) : [];
-  const defs = grades.fieldDefs(cfg);
+  const defs = grades.schemeFor(section).fields(cfg);
   const enrolled = new Set(model.students.filter(s => s.section === section).map(s => s.id));
 
   const valid = [];
@@ -481,7 +482,7 @@ app.post('/teacher/grades/save', async (req, res) => {
     new Set(valid.map(v => v.studentId)).forEach(id => {
       const st = model.studentById[id];
       const rec = gradeStore.get(records, cfg.term, section, id);
-      const calc = grades.computeGrade(rec, model.studentReport(st), cfg);
+      const calc = grades.schemeFor(section).compute(rec, model.studentReport(st), cfg);
       rows[id] = gradePages.rowPayload({ student: st, rec, calc });
     });
     res.status(errors.length && !valid.length ? 400 : 200).json({ rows, errors });
@@ -496,10 +497,18 @@ app.post('/teacher/grades/visibility', async (req, res) => {
   const model = await loadModel(res);
   if (!model) return;
   const cfg = grades.gradeConfig(model);
-  const allowed = new Set(grades.visibleItemDefs(cfg).map(d => d.key));
-  const items = [].concat(req.body.items || []).filter(k => allowed.has(k));
+  const scheme = grades.schemeFor(req.body.section);
+  if (!scheme) {
+    req.session.flash = { ok: false, message: 'กลุ่มเรียนนี้ไม่ได้ใช้ระบบคะแนน' };
+    return res.redirect('/teacher/grades');
+  }
+  // Replace only this course's items; keep the other course's choices.
+  const ownKeys = new Set(scheme.visibleItems(cfg).map(d => grades.visKey(scheme, d.key)));
+  const chosen = [].concat(req.body.items || []).map(k => grades.visKey(scheme, k)).filter(k => ownKeys.has(k));
+  const kept = [...cfg.visible].filter(k => !ownKeys.has(k));
+  const items = chosen;
   try {
-    await dataSource.updateSetting('grades_visible', items.join(','));
+    await dataSource.updateSetting('grades_visible', kept.concat(chosen).join(','));
     req.session.flash = { ok: true, section: req.body.section, message: `บันทึกแล้ว เปิดให้นักศึกษาดู ${items.length} รายการ` };
   } catch (err) {
     req.session.flash = { ok: false, section: req.body.section, message: `บันทึกไม่สำเร็จ: ${err.message}` };

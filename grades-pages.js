@@ -2,9 +2,7 @@
 
 const XLSX = require('xlsx');
 const { layout, teacherNav, studentPageToggle, esc } = require('./dashboard-pages');
-const { fieldDefs, visibleItemDefs, isBlank } = require('./grades');
-
-const f2 = n => (n == null ? '' : (Math.round((n + Number.EPSILON) * 100) / 100).toFixed(2));
+const { itemLabels, visKey, isBlank, f2 } = require('./grades');
 
 // Data the browser needs for one student row.
 function rowPayload(r) {
@@ -15,9 +13,9 @@ function rowPayload(r) {
     calc: {
       autoAttendance: r.calc.autoAttendance,
       attendance: r.calc.attendance,
-      weighted: r.calc.weighted,
+      parts: r.calc.parts,
+      grid: r.calc.grid,
       total: r.calc.total,
-      coursework: r.calc.coursework,
       uni: r.calc.uni,
       missing: r.calc.missing,
       complete: r.calc.complete
@@ -26,7 +24,8 @@ function rowPayload(r) {
 }
 
 function renderGradesPage(model, cfg, view, flash) {
-  const defs = fieldDefs(cfg);
+  const scheme = view ? view.scheme : null;
+  const defs = scheme ? scheme.fields(cfg) : [];
   const sectionTabs = cfg.sections.map(s =>
     `<a class="tab${view && s === view.section ? ' active' : ''}" href="/teacher/grades?section=${encodeURIComponent(s)}">${esc(s)}</a>`
   ).join('');
@@ -36,7 +35,7 @@ function renderGradesPage(model, cfg, view, flash) {
       <div class="toolbar">
         <div>
           <h1>บันทึกคะแนน</h1>
-          <p class="muted">ภาคการศึกษา ${esc(cfg.term)} · คะแนนเต็มดิบ: กลางภาค ${cfg.midtermMax}, ปลายภาค ${cfg.finalMax}, Speexx ${cfg.speexxMax} (แก้ในแท็บ Settings)</p>
+          <p class="muted">ภาคการศึกษา ${esc(cfg.term)}${scheme ? ` · รายวิชา: ${esc(scheme.title)} · คะแนนเต็มดิบ: ${esc(scheme.maxNote(cfg))} (แก้ในแท็บ Settings)` : ''}</p>
         </div>
         ${view ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn small" href="/teacher/grades/export.xlsx?section=${encodeURIComponent(view.section)}">ดาวน์โหลด Excel</a>
@@ -49,7 +48,7 @@ function renderGradesPage(model, cfg, view, flash) {
     ${flash ? `<div class="${flash.ok ? 'info-banner' : 'error-banner'}">${esc(flash.message)}</div>` : ''}`;
 
   if (!view) {
-    return layout('บันทึกคะแนน', header + '<div class="card"><p class="muted">ไม่มีกลุ่มเรียนที่ใช้ระบบคะแนน ตรวจสอบ grade_sections ในแท็บ Settings</p></div>', { wide: true });
+    return layout('บันทึกคะแนน', header + '<div class="card"><p class="muted">ไม่มีกลุ่มเรียนที่ใช้ระบบคะแนน</p></div>', { wide: true });
   }
 
   const sm = view.summary;
@@ -73,16 +72,16 @@ function renderGradesPage(model, cfg, view, flash) {
       <div class="chips">${completion}</div>
     </div>`;
 
-  const visibleDefs = visibleItemDefs(cfg);
+  const visibleDefs = scheme.visibleItems(cfg);
   const visibility = `<div class="card">
       <h2>เปิดคะแนนให้นักศึกษาดู</h2>
       <div style="margin-bottom:12px">${studentPageToggle(model, '/teacher/grades?section=' + encodeURIComponent(view.section))}</div>
       ${model.settings.studentDashboardOn ? '' : '<div class="error-banner">หน้านักศึกษายังปิดอยู่ นักศึกษาจะยังไม่เห็นทั้งการเข้าเรียนและคะแนน จนกว่าจะกดเปิดหน้านักศึกษา</div>'}
-      <p class="muted" style="margin-bottom:12px">เลือกคะแนนที่จะแสดง ใช้กับทุกกลุ่มเรียน</p>
+      <p class="muted" style="margin-bottom:12px">เลือกคะแนนที่จะแสดง ใช้กับทุกกลุ่มของรายวิชา ${esc(scheme.title)}</p>
       <form method="POST" action="/teacher/grades/visibility">
         <input type="hidden" name="section" value="${esc(view.section)}">
         <div class="checks">
-          ${visibleDefs.map(d => `<label class="check"><input type="checkbox" name="items" value="${d.key}"${cfg.visible.has(d.key) ? ' checked' : ''}> ${esc(d.label)}</label>`).join('')}
+          ${visibleDefs.map(d => `<label class="check"><input type="checkbox" name="items" value="${d.key}"${cfg.visible.has(visKey(scheme, d.key)) ? ' checked' : ''}> ${esc(d.label)}</label>`).join('')}
         </div>
         <button type="submit" class="btn small" style="margin-top:12px">บันทึกการเปิดคะแนน</button>
       </form>
@@ -125,11 +124,10 @@ function renderGradesPage(model, cfg, view, flash) {
           <thead><tr>
             <th class="sc1">รหัส</th><th class="sc2">ชื่อ-นามสกุล</th>
             ${head1}
-            <th class="num w">Quiz<div class="mx">/15</div></th>
-            <th class="num w">Conv.<div class="mx">/15</div></th>
-            <th class="num w uni">เก็บ<div class="mx">/60</div></th>
-            <th class="num w uni">กลางภาค<div class="mx">/20</div></th>
-            <th class="num w uni">ปลายภาค<div class="mx">/20</div></th>
+            ${scheme.gridParts.map(g => `<th class="num w">${esc(g.label)}<div class="mx">/${g.max}</div></th>`).join('')}
+            <th class="num w uni">เก็บ<div class="mx">/${scheme.uniMax.coursework}</div></th>
+            <th class="num w uni">กลางภาค<div class="mx">/${scheme.uniMax.midterm}</div></th>
+            <th class="num w uni">ปลายภาค<div class="mx">/${scheme.uniMax.final}</div></th>
             <th class="num w">รวม<div class="mx">/100</div></th>
             <th>สถานะ</th>
           </tr></thead>
@@ -183,10 +181,12 @@ function renderGradesPage(model, cfg, view, flash) {
     .tag.bad { background:#fee2e2; color:#b91c1c; }
     .modal { position:fixed; inset:0; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
     .modal[hidden] { display:none; }
-    .modal-box { background:white; border-radius:16px; padding:24px; max-width:520px; width:100%; max-height:90vh; overflow:auto; }
+    .modal-box { background:white; border-radius:16px; padding:24px; max-width:620px; width:100%; max-height:90vh; overflow:auto; }
+    #detailBox td, #detailBox th { white-space:normal; }
+    #detailBox td.num { white-space:nowrap; }
   </style>`;
 
-  const data = { section: view.section, defs, rows: view.rows.map(rowPayload) };
+  const data = { section: view.section, defs, gridParts: scheme.gridParts.map(g => g.key), uniMax: scheme.uniMax, rows: view.rows.map(rowPayload) };
   const script = `<script>
   (function () {
     const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
@@ -229,10 +229,10 @@ function renderGradesPage(model, cfg, view, flash) {
     }
 
     function calcHtml(r) {
-      const c = r.calc, w = c.weighted;
+      const c = r.calc;
       const status = c.complete ? '<span class="badge st-present">ครบ</span>'
         : '<span class="badge st-late" title="ยังไม่กรอก ' + c.missing.length + ' ช่อง">ชั่วคราว (' + c.missing.length + ')</span>';
-      return '<td class="w">' + f2(w.quiz) + '</td><td class="w">' + f2(w.conversation) + '</td>' +
+      return DATA.gridParts.map(k => '<td class="w">' + f2(c.grid[k]) + '</td>').join('') +
         '<td class="w uni">' + f2(c.uni.coursework) + '</td><td class="w uni">' + f2(c.uni.midterm) + '</td>' +
         '<td class="w uni">' + f2(c.uni.final) + '</td><td class="w"><strong>' + f2(c.total) + '</strong></td><td>' + status + '</td>';
     }
@@ -491,33 +491,18 @@ function renderGradesPage(model, cfg, view, flash) {
     tbody.addEventListener('click', e => {
       const a = e.target.closest('[data-detail]');
       if (!a) return;
-      const r = byId[a.dataset.detail], c = r.calc, w = c.weighted;
-      const raw = k => blank(r.rec[k]) ? '<span class="muted">ยังไม่บันทึก</span>' : esc(r.rec[k]);
-      const sumRaw = keys => keys.map(k => blank(r.rec[k]) ? '–' : r.rec[k]).join(', ');
-      const comp = k => r.rec[k] === 'done' ? 'ทำแล้ว' : r.rec[k] === 'not_done' ? 'ไม่ได้ทำ' : '<span class="muted">ยังไม่บันทึก</span>';
-      const def = k => defs.find(d => d.key === k);
-      const line = (label, rawText, weighted, max) =>
-        '<tr><td>' + label + '</td><td>' + rawText + '</td><td class="num">' + f2(weighted) + ' / ' + max + '</td></tr>';
-      const attRaw = c.attendance == null ? '<span class="muted">ยังไม่มีคาบเรียน</span>'
-        : f2(c.attendance) + (blank(r.rec.attendance_override) ? ' (อัตโนมัติ)' : ' (แก้โดยอาจารย์ · อัตโนมัติ ' + f2(c.autoAttendance) + ')');
+      const r = byId[a.dataset.detail], c = r.calc;
       document.getElementById('detailBox').innerHTML =
         '<h2>' + esc(r.name) + '</h2><p class="muted" style="margin-bottom:12px">รหัส ' + esc(r.id) + ' · ' +
         (c.complete ? 'กรอกครบแล้ว' : 'ผลชั่วคราว ยังไม่กรอก ' + c.missing.length + ' ช่อง') + '</p>' +
         '<table><thead><tr><th>รายการ</th><th>คะแนนดิบ</th><th class="num">ถ่วงน้ำหนัก</th></tr></thead><tbody>' +
-        line('เข้าเรียน', attRaw, w.attendance, 10) +
-        line('Quiz 1-4', sumRaw(['quiz_1','quiz_2','quiz_3','quiz_4']) + ' (เต็ม 15)', w.quiz, 15) +
-        line('Conversation 1-6', sumRaw(['conversation_1','conversation_2','conversation_3','conversation_4','conversation_5','conversation_6']) + ' (เต็ม 5)', w.conversation, 15) +
-        line('สอบกลางภาค', raw('midterm_score') + ' / ' + def('midterm_score').max, w.midterm, 20) +
-        line('สอบปลายภาค', raw('final_score') + ' / ' + def('final_score').max, w.final, 20) +
-        line('Speexx', raw('speexx_score') + ' / ' + def('speexx_score').max, w.speexx, 10) +
-        line('Pre-test', comp('pretest'), w.pretest, 5) +
-        line('Post-test', comp('posttest'), w.posttest, 5) +
+        c.parts.map(p => '<tr><td>' + esc(p.label) + '</td><td>' + esc(p.raw) + '</td><td class="num">' + f2(p.weighted) + ' / ' + p.max + '</td></tr>').join('') +
         '<tr><td colspan="2"><strong>รวม</strong></td><td class="num"><strong>' + f2(c.total) + ' / 100</strong></td></tr>' +
         '</tbody></table>' +
         '<h2 style="margin-top:18px">สำหรับเว็บมหาวิทยาลัย</h2><table><tbody>' +
-        '<tr><td>คะแนนเก็บ</td><td class="num">' + f2(c.uni.coursework) + ' / 60</td></tr>' +
-        '<tr><td>สอบกลางภาค</td><td class="num">' + f2(c.uni.midterm) + ' / 20</td></tr>' +
-        '<tr><td>สอบปลายภาค</td><td class="num">' + f2(c.uni.final) + ' / 20</td></tr></tbody></table>' +
+        '<tr><td>คะแนนเก็บ</td><td class="num">' + f2(c.uni.coursework) + ' / ' + DATA.uniMax.coursework + '</td></tr>' +
+        '<tr><td>สอบกลางภาค</td><td class="num">' + f2(c.uni.midterm) + ' / ' + DATA.uniMax.midterm + '</td></tr>' +
+        '<tr><td>สอบปลายภาค</td><td class="num">' + f2(c.uni.final) + ' / ' + DATA.uniMax.final + '</td></tr></tbody></table>' +
         '<button class="btn ghost full" style="margin-top:16px" id="closeDetail">ปิด</button>';
       modal.hidden = false;
     });
@@ -536,29 +521,25 @@ function renderGradesPage(model, cfg, view, flash) {
 // ---------------- Export ----------------
 
 function exportRows(view, cfg) {
-  const defs = fieldDefs(cfg);
-  const header = ['StudentID', 'Name',
-    'เข้าเรียน (10)', 'Quiz 1 (15)', 'Quiz 2 (15)', 'Quiz 3 (15)', 'Quiz 4 (15)',
-    'Conv 1 (5)', 'Conv 2 (5)', 'Conv 3 (5)', 'Conv 4 (5)', 'Conv 5 (5)', 'Conv 6 (5)',
-    `กลางภาค (${cfg.midtermMax})`, `ปลายภาค (${cfg.finalMax})`, `Speexx (${cfg.speexxMax})`, 'Pre-test', 'Post-test',
-    'W เข้าเรียน (10)', 'W Quiz (15)', 'W Conversation (15)', 'W กลางภาค (20)', 'W ปลายภาค (20)', 'W Speexx (10)',
-    'W Pre-test (5)', 'W Post-test (5)',
-    'คะแนนเก็บ (60)', 'สอบกลางภาค (20)', 'สอบปลายภาค (20)', 'รวม (100)', 'สถานะ', 'ยังไม่บันทึก'];
+  const scheme = view.scheme;
+  const defs = scheme.fields(cfg).filter(d => d.key !== 'attendance_override');
+  const labels = itemLabels(scheme, cfg);
+  const sample = view.rows[0] ? view.rows[0].calc.parts : scheme.compute({}, null, cfg).parts;
+  const header = ['StudentID', 'Name', 'เข้าเรียน (10)',
+    ...defs.map(d => `${d.label}${d.max ? ` (${d.max})` : ''}`),
+    ...sample.map(p => `W ${p.label} (${p.max})`),
+    `คะแนนเก็บ (${scheme.uniMax.coursework})`, `สอบกลางภาค (${scheme.uniMax.midterm})`, `สอบปลายภาค (${scheme.uniMax.final})`,
+    'รวม (100)', 'สถานะ', 'ยังไม่บันทึก'];
   const num = n => (n == null ? '' : Math.round((n + Number.EPSILON) * 100) / 100);
-  const labels = { attendance: 'เข้าเรียน' };
-  defs.forEach(d => { labels[d.key] = d.label; });
   const rows = view.rows.map(r => {
-    const rec = r.rec, c = r.calc, w = c.weighted;
-    const rawVal = k => (isBlank(rec[k]) ? '' : rec[k]);
-    const comp = k => (rec[k] === 'done' ? 'ทำแล้ว' : rec[k] === 'not_done' ? 'ไม่ได้ทำ' : '');
+    const rec = r.rec, c = r.calc;
+    const val = d => (d.type === 'completion'
+      ? (rec[d.key] === 'done' ? 'ทำแล้ว' : rec[d.key] === 'not_done' ? 'ไม่ได้ทำ' : '')
+      : (isBlank(rec[d.key]) ? '' : rec[d.key]));
     return [
-      r.student.id, r.student.name,
-      num(c.attendance),
-      ...['quiz_1', 'quiz_2', 'quiz_3', 'quiz_4', 'conversation_1', 'conversation_2', 'conversation_3',
-        'conversation_4', 'conversation_5', 'conversation_6', 'midterm_score', 'final_score', 'speexx_score'].map(rawVal),
-      comp('pretest'), comp('posttest'),
-      num(w.attendance), num(w.quiz), num(w.conversation), num(w.midterm), num(w.final), num(w.speexx),
-      w.pretest, w.posttest,
+      r.student.id, r.student.name, num(c.attendance),
+      ...defs.map(val),
+      ...c.parts.map(p => num(p.weighted)),
       c.uni.coursework, c.uni.midterm, c.uni.final, num(c.total),
       c.complete ? 'ครบ' : 'ชั่วคราว',
       c.missing.map(k => labels[k] || k).join(', ')
@@ -581,24 +562,4 @@ function gradesCsv(view, cfg) {
   return '﻿' + exportRows(view, cfg).map(r => r.map(cell).join(',')).join('\r\n');
 }
 
-// ---------------- Student view ----------------
-
-function studentGradeItems(rec, calc, cfg) {
-  const items = [];
-  const show = k => cfg.visible.has(k);
-  const raw = (k, max) => (isBlank(rec[k]) ? '-' : `${rec[k]} / ${max}`);
-  const comp = k => (rec[k] === 'done' ? 'ทำแล้ว' : rec[k] === 'not_done' ? 'ไม่ได้ทำ' : '-');
-  if (show('attendance')) items.push({ label: 'คะแนนเข้าเรียน', value: calc.attendance == null ? '-' : `${f2(calc.attendance)} / 10` });
-  ['quiz_1', 'quiz_2', 'quiz_3', 'quiz_4'].forEach((k, i) => { if (show(k)) items.push({ label: `Quiz ${i + 1}`, value: raw(k, 15) }); });
-  ['conversation_1', 'conversation_2', 'conversation_3', 'conversation_4', 'conversation_5', 'conversation_6']
-    .forEach((k, i) => { if (show(k)) items.push({ label: `Conversation ${i + 1}`, value: raw(k, 5) }); });
-  if (show('midterm_score')) items.push({ label: 'สอบกลางภาค', value: raw('midterm_score', cfg.midtermMax) });
-  if (show('final_score')) items.push({ label: 'สอบปลายภาค', value: raw('final_score', cfg.finalMax) });
-  if (show('speexx_score')) items.push({ label: 'Speexx', value: raw('speexx_score', cfg.speexxMax) });
-  if (show('pretest')) items.push({ label: 'Pre-test', value: comp('pretest') });
-  if (show('posttest')) items.push({ label: 'Post-test', value: comp('posttest') });
-  if (show('total')) items.push({ label: calc.complete ? 'คะแนนรวม' : 'คะแนนรวม (ชั่วคราว)', value: `${f2(calc.total)} / 100` });
-  return items;
-}
-
-module.exports = { renderGradesPage, gradesXlsx, gradesCsv, studentGradeItems, rowPayload };
+module.exports = { renderGradesPage, gradesXlsx, gradesCsv, rowPayload };

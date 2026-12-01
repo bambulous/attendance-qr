@@ -139,9 +139,24 @@ On the teacher dashboard, choose a section and upload the registration-office li
 The system finds each student ID and the name next to it, shows a preview, and after confirmation
 replaces that section's rows in the Roster tab. If the file says a different `Sect.` number, the upload is refused.
 
-## Grade Management (Gen Eng sections)
+## Grade Management
 
-Teacher dashboard → tab **คะแนน** (`/teacher/grades`). Sections are listed in Settings `grade_sections`.
+Teacher dashboard → tab **คะแนน** (`/teacher/grades`). The scoring scheme is chosen from the section name:
+sections containing "Gen Eng" use the Gen Eng scheme, sections containing "สนทนา" use the Conversation scheme.
+
+### Conversation scheme (Sec 1 สนทนาภาษาอังกฤษเพื่องานบริการ)
+
+| Component | Items | Raw max | Weight | University column |
+|---|---|---|---|---|
+| Attendance | auto from check-ins (same rule as Gen Eng), override allowed | 10 | 10 | coursework |
+| Weekly Exit Exam | WE01–WE10 | 4 each | 40 | coursework |
+| Midterm (speaking) | 1 | Settings `conv_midterm_max` (10) | 10 | midterm |
+| Midterm Project | 1 | Settings `conv_project_max` (20) | 20 | coursework |
+| Final Exam | 1 | Settings `conv_final_max` (20) | 20 | final |
+
+University columns: coursework /70, midterm /10, final /20.
+
+### Gen Eng scheme
 
 | Component | Items | Raw max | Weight |
 |---|---|---|---|

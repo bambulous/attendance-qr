@@ -54,17 +54,20 @@ const TAB_DEFAULTS = {
     ['semester_end', '2027-03-05', 'วันสุดท้ายของสัปดาห์ที่ 15 (YYYY-MM-DD)'],
     ['scan_open_minutes_before', '30', 'รับการสแกนก่อนเวลาเริ่มเรียนกี่นาที'],
     ['term', '2/2569', 'ภาคการศึกษาที่ใช้บันทึกคะแนน'],
-    ['grade_sections', 'Sec 9 Gen Eng, Sec 10 Gen Eng, Sec 14 Gen Eng, Sec 20 Gen Eng', 'กลุ่มเรียนที่ใช้ระบบคะแนน (คั่นด้วย ,)'],
     ['midterm_max', '60', 'คะแนนเต็มสอบกลางภาค (คะแนนดิบ)'],
     ['final_max', '60', 'คะแนนเต็มสอบปลายภาค (คะแนนดิบ)'],
     ['speexx_max', '10', 'คะแนนเต็ม Speexx (คะแนนดิบ)'],
+    ['conv_midterm_max', '10', 'Sec 1 สนทนาฯ: คะแนนเต็มสอบกลางภาค พูดเดี่ยว (คะแนนดิบ)'],
+    ['conv_project_max', '20', 'Sec 1 สนทนาฯ: คะแนนเต็ม Midterm Project (คะแนนดิบ)'],
+    ['conv_final_max', '20', 'Sec 1 สนทนาฯ: คะแนนเต็ม Final Exam (คะแนนดิบ)'],
     ['grades_visible', '', 'คะแนนที่เปิดให้นักศึกษาดู (ตั้งค่าจากหน้าคะแนนในเว็บ)']
   ],
   Grades: [
     ['Term', 'Section', 'StudentID', 'attendance_override',
       'quiz_1', 'quiz_2', 'quiz_3', 'quiz_4',
       'conversation_1', 'conversation_2', 'conversation_3', 'conversation_4', 'conversation_5', 'conversation_6',
-      'midterm_score', 'final_score', 'speexx_score', 'pretest', 'posttest', 'UpdatedAt']
+      'midterm_score', 'final_score', 'speexx_score', 'pretest', 'posttest', 'UpdatedAt',
+      'midterm_project', 'we_1', 'we_2', 'we_3', 'we_4', 'we_5', 'we_6', 'we_7', 'we_8', 'we_9', 'we_10']
   ],
   GradeHistory: [
     ['Timestamp', 'Editor', 'Term', 'Section', 'StudentID', 'Field', 'OldValue', 'NewValue']
