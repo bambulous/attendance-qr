@@ -39,7 +39,7 @@ function renderGradesPage(model, cfg, view, flash) {
           <p class="muted">ภาคการศึกษา ${esc(cfg.term)}${scheme ? ` · รายวิชา: ${esc(scheme.title)} · คะแนนเต็มดิบ: ${esc(scheme.maxNote(cfg))} (แก้ในแท็บ Settings)` : ''}</p>
         </div>
         ${view ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn small mask-btn" id="maskToggle">ซ่อนคะแนน</button>
+          <button type="button" class="btn small mask-btn" id="maskToggle">ซ่อนทุกคอลัมน์</button>
           <a class="btn small" href="/teacher/grades/export.xlsx?section=${encodeURIComponent(view.section)}">ดาวน์โหลด Excel</a>
           <a class="btn ghost small" href="/teacher/grades/export.csv?section=${encodeURIComponent(view.section)}">CSV</a>
           <a class="btn ghost small" href="/teacher/logout">ออกจากระบบ</a>
@@ -89,7 +89,8 @@ function renderGradesPage(model, cfg, view, flash) {
       </form>
     </div>`;
 
-  const head1 = defs.map(d => `<th class="num">${esc(d.short)}${d.max ? `<div class="mx">/${d.max}</div>` : ''}</th>`).join('');
+  const eye = k => `<button type="button" class="col-eye" data-col="${k}" title="ซ่อน/แสดงคอลัมน์นี้">ซ่อน</button>`;
+  const head1 = defs.map(d => `<th class="num" data-col="${d.key}">${esc(d.short)}${d.max ? `<div class="mx">/${d.max}</div>` : ''}${eye(d.key)}</th>`).join('');
   const bulk = `<div class="card" id="bulk">
       <h2>วางคะแนนทีละช่อง</h2>
       <p class="muted" style="margin-bottom:12px">เลือกช่องคะแนน แล้ววางข้อมูลจาก Excel หรือ Google Sheets บรรทัดละ 1 คน
@@ -126,11 +127,11 @@ function renderGradesPage(model, cfg, view, flash) {
           <thead><tr>
             <th class="sc0">เลขที่</th><th class="sc1">รหัส</th><th class="sc2">ชื่อ-นามสกุล</th>
             ${head1}
-            ${scheme.gridParts.map(g => `<th class="num w">${esc(g.label)}<div class="mx">/${g.max}</div></th>`).join('')}
-            <th class="num w uni">เก็บ<div class="mx">/${scheme.uniMax.coursework}</div></th>
-            <th class="num w uni">กลางภาค<div class="mx">/${scheme.uniMax.midterm}</div></th>
-            <th class="num w uni">ปลายภาค<div class="mx">/${scheme.uniMax.final}</div></th>
-            <th class="num w">รวม<div class="mx">/100</div></th>
+            ${scheme.gridParts.map(g => `<th class="num w" data-col="g_${g.key}">${esc(g.label)}<div class="mx">/${g.max}</div>${eye('g_' + g.key)}</th>`).join('')}
+            <th class="num w uni" data-col="uni_cw">เก็บ<div class="mx">/${scheme.uniMax.coursework}</div>${eye('uni_cw')}</th>
+            <th class="num w uni" data-col="uni_mid">กลางภาค<div class="mx">/${scheme.uniMax.midterm}</div>${eye('uni_mid')}</th>
+            <th class="num w uni" data-col="uni_fin">ปลายภาค<div class="mx">/${scheme.uniMax.final}</div>${eye('uni_fin')}</th>
+            <th class="num w" data-col="total">รวม<div class="mx">/100</div>${eye('total')}</th>
             <th>สถานะ</th>
           </tr></thead>
           <tbody></tbody>
@@ -183,15 +184,18 @@ function renderGradesPage(model, cfg, view, flash) {
     .tag.ok { background:#ede9fe; color:#6d28d9; } .tag.same { background:#f3f4f6; color:#6b7280; }
     .tag.bad { background:#fee2e2; color:#b91c1c; }
     .mask-btn { background:#1e3a5f; }
-    body.masked table.grid td[data-mask] { position:relative; }
-    body.masked table.grid td[data-mask] > input, body.masked table.grid td[data-mask] > select { visibility:hidden; }
-    body.masked table.grid td[data-mask]::after, body.masked .stat .n.score::after {
+    td.masked-cell { position:relative; }
+    td.masked-cell > input, td.masked-cell > select { visibility:hidden; }
+    td.masked-cell::after, body.totals-hidden .stat .n.score::after {
       content:attr(data-mask); position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
       font-weight:700; color:#374151; }
-    body.masked table.grid td.w[data-mask], body.masked .stat .n.score { color:transparent; }
-    body.masked .stat .n.score { position:relative; }
-    body.masked #bulk, body.masked .vis-card { display:none; }
-    body.masked .sc2 a { cursor:default; text-decoration:none; }
+    td.w.masked-cell, body.totals-hidden .stat .n.score { color:transparent; }
+    body.totals-hidden .stat .n.score { position:relative; }
+    body.some-hidden .sc2 a { cursor:default; text-decoration:none; }
+    th.col-hidden { background:#e5e7eb !important; }
+    .col-eye { display:block; margin:3px auto 0; padding:1px 6px; font-size:0.68rem; border:1px solid #d1d5db; border-radius:6px;
+      background:white; color:#6b7280; cursor:pointer; font-family:inherit; }
+    th.col-hidden .col-eye { background:#1e3a5f; color:white; border-color:#1e3a5f; }
     .modal { position:fixed; inset:0; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
     .modal[hidden] { display:none; }
     .modal-box { background:white; border-radius:16px; padding:24px; max-width:620px; width:100%; max-height:90vh; overflow:auto; }
@@ -199,7 +203,7 @@ function renderGradesPage(model, cfg, view, flash) {
     #detailBox td.num { white-space:nowrap; }
   </style>`;
 
-  const data = { section: view.section, defs, gridParts: scheme.gridParts.map(g => g.key), uniMax: scheme.uniMax, rows: view.rows.map(rowPayload) };
+  const data = { section: view.section, scheme: scheme.key, defs, gridParts: scheme.gridParts.map(g => g.key), uniMax: scheme.uniMax, rows: view.rows.map(rowPayload) };
   const script = `<script>
   (function () {
     const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
@@ -245,13 +249,16 @@ function renderGradesPage(model, cfg, view, flash) {
       const c = r.calc;
       const status = c.complete ? '<span class="badge st-present">ครบ</span>'
         : '<span class="badge st-late" title="ยังไม่กรอก ' + c.missing.length + ' ช่อง">ชั่วคราว (' + c.missing.length + ')</span>';
-      const wc = (cls, v, inner) => '<td class="' + cls + '" data-mask="' + (v > 0 ? '*' : '-') + '">' + (inner || f2(v)) + '</td>';
-      return DATA.gridParts.map(k => wc('w', c.grid[k])).join('') +
-        wc('w uni', c.uni.coursework) + wc('w uni', c.uni.midterm) + wc('w uni', c.uni.final) +
-        wc('w', c.total, '<strong>' + f2(c.total) + '</strong>') + '<td>' + status + '</td>';
+      const wc = (col, cls, v, inner) => '<td class="' + cls + (hidden.has(col) ? ' masked-cell' : '') + '" data-col="' + col + '" data-mask="' + (v > 0 ? '*' : '-') + '">' + (inner || f2(v)) + '</td>';
+      return DATA.gridParts.map(k => wc('g_' + k, 'w', c.grid[k])).join('') +
+        wc('uni_cw', 'w uni', c.uni.coursework) + wc('uni_mid', 'w uni', c.uni.midterm) + wc('uni_fin', 'w uni', c.uni.final) +
+        wc('total', 'w', c.total, '<strong>' + f2(c.total) + '</strong>') + '<td>' + status + '</td>';
     }
 
-    // Projector mode: recorded score = *, not recorded = -
+    // Projector mode, per column: recorded score = *, not recorded = -
+    const HIDE_KEY = 'gradesHidden:' + DATA.scheme;
+    let hidden = new Set();
+    try { hidden = new Set(JSON.parse(localStorage.getItem(HIDE_KEY) || '[]')); } catch (e) {}
     function maskOf(r, d) {
       if (d.key === 'attendance_override') return r.calc.attendance == null ? '-' : '*';
       return blank(r.rec[d.key]) ? '-' : '*';
@@ -260,7 +267,7 @@ function renderGradesPage(model, cfg, view, flash) {
     function rowHtml(r) {
       return '<tr data-row="' + esc(r.id) + '"><td class="sc0">' + r.no + '</td><td class="sc1">' + esc(r.id) + '</td>' +
         '<td class="sc2"><a data-detail="' + esc(r.id) + '">' + esc(r.name) + '</a></td>' +
-        defs.map(d => '<td data-mask="' + maskOf(r, d) + '">' + cellHtml(r, d) + '</td>').join('') + calcHtml(r) + '</tr>';
+        defs.map(d => '<td data-col="' + d.key + '"' + (hidden.has(d.key) ? ' class="masked-cell"' : '') + ' data-mask="' + maskOf(r, d) + '">' + cellHtml(r, d) + '</td>').join('') + calcHtml(r) + '</tr>';
     }
 
     tbody.innerHTML = DATA.rows.map(rowHtml).join('') ||
@@ -379,6 +386,7 @@ function renderGradesPage(model, cfg, view, flash) {
           const def = defs[colIdx + j];
           if (!def) return;
           const el = tr.querySelector('[data-field="' + def.key + '"]');
+          if (hidden.has(def.key)) return;
           const res = validate(def, val);
           if (el.tagName === 'SELECT') { if (!res.error) el.value = res.value; }
           else el.value = val.trim();
@@ -411,6 +419,7 @@ function renderGradesPage(model, cfg, view, flash) {
     }
     function shown(def, v) {
       if (blank(v)) return '<span class="muted">ว่าง</span>';
+      if (hidden.has(def.key)) return '*';
       if (def.type === 'completion') return v === 'done' ? 'ทำแล้ว' : 'ไม่ได้ทำ';
       return esc(v);
     }
@@ -501,19 +510,37 @@ function renderGradesPage(model, cfg, view, flash) {
       bulkResult.innerHTML = 'ผลการตรวจสอบจะแสดงที่นี่';
     });
 
-    // ---- hide scores (projector mode) ----
+    // ---- hide columns (projector mode) ----
     const maskBtn = document.getElementById('maskToggle');
-    function applyMask(on) {
-      document.body.classList.toggle('masked', on);
-      maskBtn.textContent = on ? 'แสดงคะแนน' : 'ซ่อนคะแนน';
-      maskBtn.classList.toggle('ghost', on);
-      if (on) { document.getElementById('detail').hidden = true; if (document.activeElement) document.activeElement.blur(); }
-      try { localStorage.setItem('gradesMasked', on ? '1' : ''); } catch (e) {}
+    const allCols = Array.from(document.querySelectorAll('#gradeGrid th[data-col]')).map(th => th.dataset.col);
+    function applyHidden() {
+      document.querySelectorAll('#gradeGrid [data-col]').forEach(el => {
+        if (el.tagName === 'TD') el.classList.toggle('masked-cell', hidden.has(el.dataset.col));
+        if (el.tagName === 'TH') {
+          el.classList.toggle('col-hidden', hidden.has(el.dataset.col));
+          const b = el.querySelector('.col-eye');
+          if (b) b.textContent = hidden.has(el.dataset.col) ? 'แสดง' : 'ซ่อน';
+        }
+      });
+      const any = hidden.size > 0;
+      document.body.classList.toggle('some-hidden', any);
+      document.body.classList.toggle('totals-hidden', hidden.has('total'));
+      maskBtn.textContent = hidden.size === allCols.length ? 'แสดงทุกคอลัมน์' : 'ซ่อนทุกคอลัมน์';
+      if (any) document.getElementById('detail').hidden = true;
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('td.masked-cell')) document.activeElement.blur();
+      try { localStorage.setItem(HIDE_KEY, JSON.stringify([...hidden])); } catch (e) {}
     }
-    maskBtn.addEventListener('click', () => applyMask(!document.body.classList.contains('masked')));
-    let startMasked = false;
-    try { startMasked = localStorage.getItem('gradesMasked') === '1'; } catch (e) {}
-    applyMask(startMasked);
+    document.querySelector('#gradeGrid thead').addEventListener('click', e => {
+      const b = e.target.closest('.col-eye');
+      if (!b) return;
+      if (hidden.has(b.dataset.col)) hidden.delete(b.dataset.col); else hidden.add(b.dataset.col);
+      applyHidden();
+    });
+    maskBtn.addEventListener('click', () => {
+      hidden = hidden.size === allCols.length ? new Set() : new Set(allCols);
+      applyHidden();
+    });
+    applyHidden();
 
     // ---- search ----
     document.getElementById('gradeSearch').addEventListener('input', e => {
@@ -528,7 +555,7 @@ function renderGradesPage(model, cfg, view, flash) {
     const modal = document.getElementById('detail');
     tbody.addEventListener('click', e => {
       const a = e.target.closest('[data-detail]');
-      if (!a || document.body.classList.contains('masked')) return;
+      if (!a || hidden.size) return;
       const r = byId[a.dataset.detail], c = r.calc;
       document.getElementById('detailBox').innerHTML =
         '<h2>' + esc(r.name) + '</h2><p class="muted" style="margin-bottom:12px">เลขที่ ' + r.no + ' · รหัส ' + esc(r.id) + ' · ' +
