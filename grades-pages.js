@@ -39,6 +39,7 @@ function renderGradesPage(model, cfg, view, flash) {
           <p class="muted">ภาคการศึกษา ${esc(cfg.term)}${scheme ? ` · รายวิชา: ${esc(scheme.title)} · คะแนนเต็มดิบ: ${esc(scheme.maxNote(cfg))} (แก้ในแท็บ Settings)` : ''}</p>
         </div>
         ${view ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn small mask-btn" id="maskToggle">ซ่อนคะแนน</button>
           <a class="btn small" href="/teacher/grades/export.xlsx?section=${encodeURIComponent(view.section)}">ดาวน์โหลด Excel</a>
           <a class="btn ghost small" href="/teacher/grades/export.csv?section=${encodeURIComponent(view.section)}">CSV</a>
           <a class="btn ghost small" href="/teacher/logout">ออกจากระบบ</a>
@@ -64,9 +65,9 @@ function renderGradesPage(model, cfg, view, flash) {
         <div class="stat"><div class="n">${sm.enrolled}</div><div class="l">นักศึกษา</div></div>
         <div class="stat"><div class="n">${sm.complete}</div><div class="l">กรอกครบ (ผลสุดท้าย)</div></div>
         <div class="stat highlight"><div class="n">${sm.missing}</div><div class="l">ยังไม่ครบ (ชั่วคราว)</div></div>
-        <div class="stat"><div class="n">${sm.average == null ? '-' : f2(sm.average)}</div><div class="l">เฉลี่ยทั้งห้อง*</div></div>
-        <div class="stat"><div class="n">${sm.highest == null ? '-' : f2(sm.highest)}</div><div class="l">สูงสุด*</div></div>
-        <div class="stat"><div class="n">${sm.lowest == null ? '-' : f2(sm.lowest)}</div><div class="l">ต่ำสุด*</div></div>
+        <div class="stat"><div class="n score" data-mask="${sm.average == null ? '-' : '*'}">${sm.average == null ? '-' : f2(sm.average)}</div><div class="l">เฉลี่ยทั้งห้อง*</div></div>
+        <div class="stat"><div class="n score" data-mask="${sm.highest == null ? '-' : '*'}">${sm.highest == null ? '-' : f2(sm.highest)}</div><div class="l">สูงสุด*</div></div>
+        <div class="stat"><div class="n score" data-mask="${sm.lowest == null ? '-' : '*'}">${sm.lowest == null ? '-' : f2(sm.lowest)}</div><div class="l">ต่ำสุด*</div></div>
       </div>
       <p class="muted" style="margin-bottom:10px">* คิดจากคะแนนที่บันทึกแล้ว รวมผลชั่วคราว
         ${sm.completeAverage == null ? '' : ` · เฉลี่ยเฉพาะผู้ที่กรอกครบ ${f2(sm.completeAverage)}`}</p>
@@ -74,7 +75,7 @@ function renderGradesPage(model, cfg, view, flash) {
     </div>`;
 
   const visibleDefs = scheme.visibleItems(cfg);
-  const visibility = `<div class="card">
+  const visibility = `<div class="card vis-card">
       <h2>เปิดคะแนนให้นักศึกษาดู</h2>
       <div style="margin-bottom:12px">${studentPageToggle(model, '/teacher/grades?section=' + encodeURIComponent(view.section))}</div>
       ${model.settings.studentDashboardOn ? '' : '<div class="error-banner">หน้านักศึกษายังปิดอยู่ นักศึกษาจะยังไม่เห็นทั้งการเข้าเรียนและคะแนน จนกว่าจะกดเปิดหน้านักศึกษา</div>'}
@@ -181,6 +182,16 @@ function renderGradesPage(model, cfg, view, flash) {
     .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:0.78rem; font-weight:600; }
     .tag.ok { background:#ede9fe; color:#6d28d9; } .tag.same { background:#f3f4f6; color:#6b7280; }
     .tag.bad { background:#fee2e2; color:#b91c1c; }
+    .mask-btn { background:#1e3a5f; }
+    body.masked table.grid td[data-mask] { position:relative; }
+    body.masked table.grid td[data-mask] > input, body.masked table.grid td[data-mask] > select { visibility:hidden; }
+    body.masked table.grid td[data-mask]::after, body.masked .stat .n.score::after {
+      content:attr(data-mask); position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#374151; }
+    body.masked table.grid td.w[data-mask], body.masked .stat .n.score { color:transparent; }
+    body.masked .stat .n.score { position:relative; }
+    body.masked #bulk, body.masked .vis-card { display:none; }
+    body.masked .sc2 a { cursor:default; text-decoration:none; }
     .modal { position:fixed; inset:0; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
     .modal[hidden] { display:none; }
     .modal-box { background:white; border-radius:16px; padding:24px; max-width:620px; width:100%; max-height:90vh; overflow:auto; }
@@ -234,15 +245,22 @@ function renderGradesPage(model, cfg, view, flash) {
       const c = r.calc;
       const status = c.complete ? '<span class="badge st-present">ครบ</span>'
         : '<span class="badge st-late" title="ยังไม่กรอก ' + c.missing.length + ' ช่อง">ชั่วคราว (' + c.missing.length + ')</span>';
-      return DATA.gridParts.map(k => '<td class="w">' + f2(c.grid[k]) + '</td>').join('') +
-        '<td class="w uni">' + f2(c.uni.coursework) + '</td><td class="w uni">' + f2(c.uni.midterm) + '</td>' +
-        '<td class="w uni">' + f2(c.uni.final) + '</td><td class="w"><strong>' + f2(c.total) + '</strong></td><td>' + status + '</td>';
+      const wc = (cls, v, inner) => '<td class="' + cls + '" data-mask="' + (v > 0 ? '*' : '-') + '">' + (inner || f2(v)) + '</td>';
+      return DATA.gridParts.map(k => wc('w', c.grid[k])).join('') +
+        wc('w uni', c.uni.coursework) + wc('w uni', c.uni.midterm) + wc('w uni', c.uni.final) +
+        wc('w', c.total, '<strong>' + f2(c.total) + '</strong>') + '<td>' + status + '</td>';
+    }
+
+    // Projector mode: recorded score = *, not recorded = -
+    function maskOf(r, d) {
+      if (d.key === 'attendance_override') return r.calc.attendance == null ? '-' : '*';
+      return blank(r.rec[d.key]) ? '-' : '*';
     }
 
     function rowHtml(r) {
       return '<tr data-row="' + esc(r.id) + '"><td class="sc0">' + r.no + '</td><td class="sc1">' + esc(r.id) + '</td>' +
         '<td class="sc2"><a data-detail="' + esc(r.id) + '">' + esc(r.name) + '</a></td>' +
-        defs.map(d => '<td>' + cellHtml(r, d) + '</td>').join('') + calcHtml(r) + '</tr>';
+        defs.map(d => '<td data-mask="' + maskOf(r, d) + '">' + cellHtml(r, d) + '</td>').join('') + calcHtml(r) + '</tr>';
     }
 
     tbody.innerHTML = DATA.rows.map(rowHtml).join('') ||
@@ -255,6 +273,10 @@ function renderGradesPage(model, cfg, view, flash) {
       const n = 3 + defs.length;
       while (tr.children.length > n) tr.removeChild(tr.lastChild);
       tr.insertAdjacentHTML('beforeend', calcHtml(byId[id]));
+      defs.forEach(d => {
+        const el = tr.querySelector('[data-field="' + d.key + '"]');
+        if (el) el.parentElement.dataset.mask = maskOf(byId[id], d);
+      });
       const att = tr.querySelector('[data-field="attendance_override"]');
       if (att) att.placeholder = byId[id].calc.autoAttendance != null ? f2(byId[id].calc.autoAttendance) : '';
     }
@@ -479,6 +501,20 @@ function renderGradesPage(model, cfg, view, flash) {
       bulkResult.innerHTML = 'ผลการตรวจสอบจะแสดงที่นี่';
     });
 
+    // ---- hide scores (projector mode) ----
+    const maskBtn = document.getElementById('maskToggle');
+    function applyMask(on) {
+      document.body.classList.toggle('masked', on);
+      maskBtn.textContent = on ? 'แสดงคะแนน' : 'ซ่อนคะแนน';
+      maskBtn.classList.toggle('ghost', on);
+      if (on) { document.getElementById('detail').hidden = true; if (document.activeElement) document.activeElement.blur(); }
+      try { localStorage.setItem('gradesMasked', on ? '1' : ''); } catch (e) {}
+    }
+    maskBtn.addEventListener('click', () => applyMask(!document.body.classList.contains('masked')));
+    let startMasked = false;
+    try { startMasked = localStorage.getItem('gradesMasked') === '1'; } catch (e) {}
+    applyMask(startMasked);
+
     // ---- search ----
     document.getElementById('gradeSearch').addEventListener('input', e => {
       const q = e.target.value.trim().toLowerCase();
@@ -492,7 +528,7 @@ function renderGradesPage(model, cfg, view, flash) {
     const modal = document.getElementById('detail');
     tbody.addEventListener('click', e => {
       const a = e.target.closest('[data-detail]');
-      if (!a) return;
+      if (!a || document.body.classList.contains('masked')) return;
       const r = byId[a.dataset.detail], c = r.calc;
       document.getElementById('detailBox').innerHTML =
         '<h2>' + esc(r.name) + '</h2><p class="muted" style="margin-bottom:12px">เลขที่ ' + r.no + ' · รหัส ' + esc(r.id) + ' · ' +
