@@ -434,7 +434,24 @@ function renderTeacherDashboard(model, sectionName, flash) {
     </script>`;
   }
 
+  // Scans on a class day but outside the scan window: one-click approve for the student who scanned.
+  // Default is มา: an out-of-hours scan usually means the class was moved to another time that day.
+  const approveForm = e => {
+    const status = 'มา';
+    return `<form method="POST" action="/teacher/fix-scan" class="fix-form">
+        <input type="hidden" name="row" value="${e.row}">
+        <input type="hidden" name="back" value="${esc(section || '')}">
+        <input type="hidden" name="studentId" value="${esc(e.id)}">
+        <span class="muted" style="font-size:0.85rem">นับเป็น</span>
+        <select name="status">
+          ${['มา', 'สาย', 'กิจกรรม'].map(v => `<option${v === status ? ' selected' : ''}>${v}</option>`).join('')}
+        </select>
+        <button type="submit" class="btn small approve-btn">อนุมัติ</button>
+      </form>`;
+  };
+  const canApprove = e => e.outside && model.studentById[e.id];
   const fixForm = e => {
+    if (canApprove(e)) return approveForm(e);
     const opts = e.fix.candidates.map(st =>
       `<option value="${esc(st.id)}"${st.id === e.fix.suggestedId ? ' selected' : ''}>${esc(st.id)} ${esc(st.name)}</option>`).join('');
     const status = e.fix.defaultStatus || 'มา';
@@ -488,13 +505,21 @@ function renderTeacherDashboard(model, sectionName, flash) {
     ${content}
     ${model.sections.length ? rosterImportCard(model, section) : ''}
     <div class="card">
-      <h2>รอตรวจสอบ (${model.errors.length})</h2>
+      <div class="toolbar">
+        <h2 style="margin:0">รอตรวจสอบ (${model.errors.length})</h2>
+        ${model.errors.filter(canApprove).length ? `<form method="POST" action="/teacher/approve-outside"
+            onsubmit="return confirm('อนุมัติการสแกนนอกเวลาเรียนทั้งหมด ${model.errors.filter(canApprove).length} รายการ?')">
+          <input type="hidden" name="back" value="${esc(section || '')}">
+          <button type="submit" class="btn small approve-btn">อนุมัติทั้งหมดที่สแกนนอกเวลา (${model.errors.filter(canApprove).length})</button>
+        </form>` : ''}
+      </div>
       <p class="muted" style="margin-bottom:12px">การสแกนที่ระบบนับให้ไม่ได้ เลือกนักศึกษาที่ถูกต้องแล้วกดบันทึก
         (ระบบเลือกให้จากชื่อ อีเมล หรือรหัสที่ใกล้เคียง และตั้งสถานะตามเวลาสแกน) ·
         ถ้านักศึกษาไม่อยู่ในรายชื่อจริง ให้นำเข้ารายชื่อใหม่แทน
         ${model.resolvedCount ? ` · แก้ไขแล้ว ${model.resolvedCount} รายการ (ดูในแท็บ Adjustment)` : ''}
         ${model.ignoredCount ? ` · ลบแล้ว ${model.ignoredCount} รายการ (กู้คืนได้โดยเปลี่ยน Ignored เป็น Present ในคอลัมน์ Status ของ Sheet1)` : ''}</p>
-      <style>.del-btn{background:#fee2e2;color:#b91c1c}.del-btn:hover{background:#fecaca}</style>
+      <style>.del-btn{background:#fee2e2;color:#b91c1c}.del-btn:hover{background:#fecaca}
+        .approve-btn{background:#16a34a}.approve-btn:hover{background:#15803d}</style>
       <style>.fix-form{display:flex;gap:6px;align-items:center}.fix-form select{width:auto;max-width:260px;margin:0;padding:6px 8px;font-size:0.85rem}</style>
       ${model.errors.length ? `<div class="scroll"><table>
         <thead><tr><th>วันเวลา</th><th>รหัส</th><th>ชื่อ</th><th>แก้ไขเป็น</th><th>สาเหตุ</th><th>กลุ่มเรียน</th><th>อีเมล</th><th class="num">แถวใน Sheet</th></tr></thead>

@@ -332,6 +332,10 @@ function createDataSource(getSheetsClient, spreadsheetId) {
   }
 
   async function appendAdjustment(row) {
+    return appendAdjustments([row]);
+  }
+
+  async function appendAdjustments(rows) {
     const sheets = await getSheetsClient();
     await ensureTabs(sheets);
     const head = await sheets.spreadsheets.values.get({ spreadsheetId, range: 'Adjustment!F1' });
@@ -342,7 +346,7 @@ function createDataSource(getSheetsClient, spreadsheetId) {
     }
     await sheets.spreadsheets.values.append({
       spreadsheetId, range: 'Adjustment!A:F', valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS',
-      requestBody: { values: [row] }
+      requestBody: { values: rows }
     });
     cache = null;
   }
@@ -377,7 +381,7 @@ function createDataSource(getSheetsClient, spreadsheetId) {
   }
 
   return {
-    load, replaceRoster, updateSetting, appendAdjustment, setAdjustment, ignoreScan, setLateOverride,
+    load, replaceRoster, updateSetting, appendAdjustment, appendAdjustments, setAdjustment, ignoreScan, setLateOverride,
     invalidate: () => { cache = null; },
     ensure: async () => ensureTabs(await getSheetsClient())
   };
@@ -615,8 +619,15 @@ function buildModel(raw, nowMs) {
       s.section === section && s.date === t.date &&
       t.minutes >= s.start - scanOpenBefore && t.minutes < s.end);
     if (!session) {
-      const hasClass = sessions.some(s => s.section === section && s.date === t.date);
-      errors.push({ ...scan, reason: hasClass ? 'สแกนนอกเวลาเรียน' : 'ไม่มีเรียนในวันนี้' });
+      const sameDay = sessions.find(s => s.section === section && s.date === t.date);
+      if (sameDay) {
+        // Same day as a class but outside the scan window: the teacher can approve it.
+        const before = t.minutes < sameDay.start - scanOpenBefore;
+        errors.push({ ...scan, outside: before ? 'before' : 'after',
+          reason: before ? `สแกนก่อนเวลาเรียน (เริ่ม ${fmtTime(sameDay.start)})` : `สแกนหลังเวลาเรียน (เลิก ${fmtTime(sameDay.end)})` });
+      } else {
+        errors.push({ ...scan, reason: 'ไม่มีเรียนในวันนี้' });
+      }
       return;
     }
     const key = `${session.id}|${id}`;

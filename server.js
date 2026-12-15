@@ -587,6 +587,33 @@ app.post('/teacher/ignore-scan', async (req, res) => {
   res.redirect(back);
 });
 
+// Approve every scan that was on a class day but outside the scan window.
+app.post('/teacher/approve-outside', async (req, res) => {
+  if (!req.session.isTeacher) return res.redirect('/teacher');
+  const back = '/teacher?section=' + encodeURIComponent(req.body.back || '');
+  try {
+    const model = await dataSource.load(true);
+    const pad = n => String(n).padStart(2, '0');
+    const rows = model.errors
+      .filter(e => e.outside && model.studentById[e.id])
+      .map(e => {
+        const st = model.studentById[e.id];
+        const status = 'มา'; // the class was usually moved to another time that day
+        const time = `${pad(Math.floor(e.minutes / 60))}:${pad(e.minutes % 60)}`;
+        return [e.date, st.section, st.id, status, `อนุมัติสแกน${e.outside === 'before' ? 'ก่อน' : 'หลัง'}เวลาเรียน ${time}`, e.row];
+      });
+    if (!rows.length) {
+      req.session.flash = { ok: false, message: 'ไม่มีรายการสแกนนอกเวลาเรียนให้อนุมัติ' };
+      return res.redirect(back);
+    }
+    await dataSource.appendAdjustments(rows);
+    req.session.flash = { ok: true, message: `อนุมัติแล้ว ${rows.length} รายการ` };
+  } catch (err) {
+    req.session.flash = { ok: false, message: `อนุมัติไม่สำเร็จ: ${err.message}` };
+  }
+  res.redirect(back);
+});
+
 // Fix a scan from the review list by adding an Adjustment row for the chosen student.
 app.post('/teacher/fix-scan', async (req, res) => {
   if (!req.session.isTeacher) return res.redirect('/teacher');
