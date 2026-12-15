@@ -290,7 +290,7 @@ function renderTeacherDashboard(model, sectionName, flash) {
     const daily = rep.daily.slice().reverse().map(d => `
           <tr>
             <td>${esc(thaiDate(d.session.date))} ${d.session.note ? `<span class="muted">(${esc(d.session.note)})</span>` : ''}
-                ${d.session.state === 'ongoing' ? '<span class="badge st-pending">กำลังเรียน</span>' : ''}
+                ${d.session.state === 'ongoing' ? '<span class="badge st-pending">วันนี้</span>' : ''}
                 <div class="muted" style="font-size:0.82rem">${lateText(d.session)}</div></td>
             <td class="num">${pill(d.counts.present, 'st-present')}</td>
             <td class="num">${pill(d.counts.late, 'st-late')}</td>

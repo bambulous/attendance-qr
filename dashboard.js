@@ -567,7 +567,9 @@ function buildModel(raw, nowMs) {
     });
     s.week = Math.floor((Date.parse(s.date) - Date.parse(semStart)) / (7 * 86400000)) + 1;
     if (s.date < now.date || (s.date === now.date && now.minutes >= s.end)) s.state = 'done';
-    else if (s.date === now.date && now.minutes >= s.start - scanOpenBefore) s.state = 'ongoing';
+    // Today's class is shown all day, so scans and approvals made before the usual start time
+    // (class moved to the morning) appear at once. Unscanned students count as absent only after it ends.
+    else if (s.date === now.date) s.state = 'ongoing';
     else s.state = 'future';
   });
   sessions.sort((a, b) => (a.date + fmtTime(a.start)).localeCompare(b.date + fmtTime(b.start)));
