@@ -637,6 +637,8 @@ function buildModel(raw, nowMs) {
   });
 
   // Adjustments
+  const errorByRow = {};
+  errors.forEach(e => { errorByRow[e.row] = e; });
   const adjust = {};
   const resolvedRows = new Set();
   raw.adjustment.slice(1).forEach(r => {
@@ -653,7 +655,8 @@ function buildModel(raw, nowMs) {
     const section = st ? st.section : (sectionByKey[secKey] || str(r[1]));
     const matches = sessions.filter(s => s.date === date && s.section === section);
     if (!matches.length) return;
-    matches.forEach(s => { adjust[`${s.id}|${id}`] = { status, note: str(r[4]) }; });
+    const sourceRow = Number(r[5]);
+    matches.forEach(s => { adjust[`${s.id}|${id}`] = { status, note: str(r[4]), sourceRow: Number.isInteger(sourceRow) ? sourceRow : null }; });
   });
 
   // Scans already fixed through an Adjustment row are no longer listed for review.
@@ -695,7 +698,8 @@ function buildModel(raw, nowMs) {
     const key = `${session.id}|${studentId}`;
     const scan = firstScan[key];
     const adj = adjust[key];
-    if (adj) return { status: adj.status, scan, note: adj.note || 'ปรับโดยอาจารย์', adjusted: true };
+    // An approved or corrected scan keeps its real scan time (the Sheet1 row it came from).
+    if (adj) return { status: adj.status, scan: scan || (adj.sourceRow && errorByRow[adj.sourceRow]) || undefined, note: adj.note || 'ปรับโดยอาจารย์', adjusted: true };
     if (scan) {
       const late = session.lateAfter != null && scan.minutes > session.lateAfter;
       return { status: late ? 'late' : 'present', scan };
