@@ -60,6 +60,7 @@ main{padding:24px 0 120px}
 .tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:14px}.tb i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--card);overflow:hidden}.tb i i{display:block;height:100%;background:var(--ink)}
 .w{padding:18px 0;border-top:1px solid var(--line)}.w .q{font-size:18px;margin-bottom:8px}.w p{margin-top:4px}
 .sec{margin-top:36px}
+footer{background:var(--top);color:var(--topink);padding:24px 0;text-align:center;font-size:16px}footer span{display:inline-block}
 </style></head><body>
 <div id="home">
 <header><div class="in"><div><h1>General English Midterm</h1><p><span id="total"></span> ข้อ ใน 8 หัวข้อ มีคำอธิบายทุกข้อ</p><p id="done"></p></div>
@@ -75,6 +76,7 @@ main{padding:24px 0 120px}
 <main><div class="nar"><p class="tag" id="tag"></p><div class="psg" id="psg" tabindex="0" hidden></div><div class="q" id="q"></div><div class="ops" id="ops"></div><div id="ex" aria-live="polite"></div></div></main>
 <div class="ft" id="ft"><div class="nar"><button id="back" hidden>ย้อนกลับ</button><button class="go" id="next">ข้อต่อไป</button></div></div></div>
 <div id="result" hidden></div>
+<footer id="credit"><div class="in"><p><span>พัฒนาโดย อ.ดร.วิภาดา สุทธิโรจน์</span> <span>คณะศิลปศาสตร์</span> <span>มหาวิทยาลัยเทคโนโลยีราชมงคลกรุงเทพ</span></p><p>ปีการศึกษา 2569</p></div></footer>
 <script type="text/plain" id="bank">
 #act
 go hiking|Tom loves walking for several hours in the mountains. He often ___ with his friends at weekends.|goes hiking|goes sailing|plays in a band|goes surfing|**go hiking** คือการเดินป่าหรือเดินบนภูเขาเป็นระยะทางไกล คำใบ้คือ walking และ mountains
@@ -366,7 +368,7 @@ function drill(){ // every missed question plus up to two others on the same poi
  const m=missed(),s=new Set(m);for(const x of m)rank(Q.filter(y=>y.k===x.k&&y.p===x.p&&!s.has(y))).slice(0,2).forEach(y=>s.add(y));return[...s]}
 function begin(a){a=mix(a);const r=a.filter(x=>x.ps);a=[...a.filter(x=>!x.ps),...Object.keys(P).flatMap(p=>r.filter(x=>x.ps===p))];
  S={i:0,m:set.m,l:a.map(x=>({id:x.id,o:x.o.length===2?['True','False']:mix(x.o),c:null}))};save('gem-run',S);show('quiz')}
-function show(v){for(const i of['home','quiz','result'])$(i).hidden=i!==v;v==='home'?home():v==='quiz'?ask():0;scrollTo(0,0)}
+function show(v){for(const i of['home','quiz','result'])$(i).hidden=i!==v;$('credit').hidden=v==='quiz';v==='home'?home():v==='quiz'?ask():0;scrollTo(0,0)}
 const seg=(id,name,o)=>{$(id).innerHTML=o.map(([v,t])=>`<label><input type="radio" id="${name}-${v}" name="${name}" value="${v}" ${String(set[name])===String(v)?'checked':''}>${t}</label>`).join('');
  $(id).onchange=e=>{set[name]=name==='n'?+e.target.value:e.target.value;save('gem-set',set)}};
 const sum=k=>`<div class="sum">${T[k][2].map(s=>`<p>${bold(s)}</p>`).join('')}</div>`;
