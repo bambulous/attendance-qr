@@ -4,7 +4,7 @@ const session = require('express-session');
 const { google } = require('googleapis');
 const crypto = require('crypto');
 const path = require('path');
-const { createDataSource, normId, parseRosterFile, sectionNumberOf } = require('./dashboard');
+const { addDays, createDataSource, normId, parseRosterFile, sectionNumberOf } = require('./dashboard');
 const pages = require('./dashboard-pages');
 const grades = require('./grades');
 const gradePages = require('./grades-pages');
@@ -680,6 +680,57 @@ app.post('/teacher/late-time', async (req, res) => {
     req.session.flash = { ok: false, late: true, message: `บันทึกไม่สำเร็จ: ${err.message}` };
   }
   res.redirect(back);
+});
+
+// Cancel class (no check-in) on a date or date range, for one section or all sections.
+const MAX_CANCEL_DAYS = 31;
+
+app.post('/teacher/no-class', async (req, res) => {
+  if (!req.session.isTeacher) return res.redirect('/teacher');
+  const { mode } = req.body;
+  const back = '/teacher?section=' + encodeURIComponent(req.body.back || '') + '#noclass';
+  const finish = (ok, message) => {
+    req.session.flash = { ok, noClass: true, message };
+    res.redirect(back);
+  };
+  let model;
+  try {
+    model = await dataSource.load(true);
+  } catch (err) {
+    return finish(false, `โหลดข้อมูลไม่สำเร็จ: ${err.message}`);
+  }
+  const section = String(req.body.section || '');
+  const from = String(req.body.from || '');
+  const to = String(req.body.to || '') || from;
+  const { semStart, semEnd } = model.settings;
+  const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && addDays(d, 0) === d;
+  const where = section || 'ทุกกลุ่มเรียน';
+
+  if (!['add', 'remove'].includes(mode)) return finish(false, 'คำสั่งไม่ถูกต้อง');
+  if (!isDate(from) || !isDate(to)) return finish(false, 'กรุณาเลือกวันที่');
+
+  try {
+    if (mode === 'remove') {
+      const removed = await dataSource.removeCancel(from, section);
+      return removed
+        ? finish(true, `ยกเลิกการงดเช็คชื่อแล้ว: ${from} ${where}`)
+        : finish(false, 'ไม่พบรายการงดเช็คชื่อนี้');
+    }
+    if (section && !model.sections.includes(section)) return finish(false, 'ไม่พบกลุ่มเรียนนี้');
+    if (to < from) return finish(false, 'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม');
+    if (from < semStart || to > semEnd) return finish(false, `วันที่ต้องอยู่ในภาคการศึกษา (${semStart} ถึง ${semEnd})`);
+    const dates = [];
+    for (let d = from; d <= to; d = addDays(d, 1)) dates.push(d);
+    if (dates.length > MAX_CANCEL_DAYS) return finish(false, `เลือกได้ไม่เกิน ${MAX_CANCEL_DAYS} วันต่อครั้ง`);
+    const fresh = dates.filter(d => !model.cancels.some(c => c.date === d && (!c.section || c.section === section)));
+    if (!fresh.length) return finish(false, 'วันที่เลือกงดเช็คชื่ออยู่แล้ว');
+    const type = req.body.type === 'หยุด' ? 'หยุด' : 'งดสอน';
+    const note = String(req.body.note || '').trim().slice(0, 200) || (type === 'หยุด' ? 'วันหยุด' : 'ไม่มีการเช็คชื่อ');
+    await dataSource.addCancels(fresh, section, type, note);
+    finish(true, `งดเช็คชื่อแล้ว: ${fresh.join(', ')} ${where}`);
+  } catch (err) {
+    finish(false, `บันทึกไม่สำเร็จ: ${err.message}`);
+  }
 });
 
 app.post('/teacher/student-page', async (req, res) => {

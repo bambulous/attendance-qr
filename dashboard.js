@@ -104,6 +104,12 @@ function normSection(v) {
   return str(v).replace(/\s+/g, ' ').toLowerCase();
 }
 
+// Section key of a Calendar row. '' means all sections.
+function calendarSectionKey(v) {
+  const key = normSection(v);
+  return key === 'all' || key === 'ทั้งหมด' ? '' : key;
+}
+
 // Returns 'YYYY-MM-DD' or null. Accepts serial numbers, ISO, d/m/yyyy (CE or BE).
 function parseDate(v) {
   if (v == null || v === '') return null;
@@ -380,8 +386,39 @@ function createDataSource(getSheetsClient, spreadsheetId) {
     cache = null;
   }
 
+  // Adds one Calendar row per date that cancels class. Empty section = all sections.
+  async function addCancels(dates, section, type, note) {
+    const sheets = await getSheetsClient();
+    await ensureTabs(sheets);
+    await sheets.spreadsheets.values.append({
+      spreadsheetId, range: 'Calendar!A:G', valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS',
+      requestBody: { values: dates.map(d => [d, section, type, '', '', '', note]) }
+    });
+    cache = null;
+  }
+
+  // Clears the Calendar rows that cancel class on one date for exactly this section ('' = all sections).
+  // Returns the number of rows cleared.
+  async function removeCancel(date, section) {
+    const sheets = await getSheetsClient();
+    await ensureTabs(sheets);
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId, range: 'Calendar!A:G', valueRenderOption: 'UNFORMATTED_VALUE', dateTimeRenderOption: 'SERIAL_NUMBER'
+    });
+    const target = calendarSectionKey(section);
+    const ranges = [];
+    (res.data.values || []).forEach((r, i) => {
+      if (i > 0 && parseDate(r[0]) === date && CANCEL_TYPES.includes(str(r[2]).toLowerCase()) &&
+        calendarSectionKey(r[1]) === target) ranges.push(`Calendar!A${i + 1}:G${i + 1}`);
+    });
+    if (ranges.length) await sheets.spreadsheets.values.batchClear({ spreadsheetId, requestBody: { ranges } });
+    cache = null;
+    return ranges.length;
+  }
+
   return {
     load, replaceRoster, updateSetting, appendAdjustment, appendAdjustments, setAdjustment, ignoreScan, setLateOverride,
+    addCancels, removeCancel,
     invalidate: () => { cache = null; },
     ensure: async () => ensureTabs(await getSheetsClient())
   };
@@ -519,8 +556,8 @@ function buildModel(raw, nowMs) {
     const date = parseDate(r[0]);
     const type = str(r[2]).toLowerCase();
     if (!date || !type) return;
-    const secKey = normSection(r[1]);
-    const section = secKey && secKey !== 'all' && secKey !== 'ทั้งหมด' ? (sectionByKey[secKey] || str(r[1])) : '';
+    const secKey = calendarSectionKey(r[1]);
+    const section = secKey ? (sectionByKey[secKey] || str(r[1])) : '';
     const note = str(r[6]);
     if (CANCEL_TYPES.includes(type)) cancels.push({ date, section, type: str(r[2]), note });
     else if (MAKEUP_TYPES.includes(type) && section) {
@@ -738,7 +775,7 @@ function buildModel(raw, nowMs) {
   }
 
   return {
-    sections, students, sessions, errors: openErrors, allErrors: errors, resolvedCount: errors.length - openErrors.length, ignoredCount,
+    sections, students, sessions, cancels, errors: openErrors, allErrors: errors, resolvedCount: errors.length - openErrors.length, ignoredCount,
     studentById, defaultStatus,
     settings: { semStart, semEnd, scanOpenBefore, studentDashboardOn, raw: settings },
     studentReport, sectionReport, statusFor, loadedAt: nowMs
@@ -746,5 +783,5 @@ function buildModel(raw, nowMs) {
 }
 
 module.exports = {
-  str, createDataSource, parseRosterFile, sectionNumberOf, buildModel, thaiDate, fmtTime, normId, TAB_DEFAULTS, LOG_SHEET
+  str, addDays, createDataSource, parseRosterFile, sectionNumberOf, buildModel, thaiDate, fmtTime, normId, TAB_DEFAULTS, LOG_SHEET
 };

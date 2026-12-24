@@ -128,6 +128,9 @@ The dashboard creates these tabs in the attendance Google Sheet on first load:
 | Adjustment | Date, Section, StudentID, Status, Note | Status: `กิจกรรม` (counts as present), `มา`, `สาย`, `ขาด` |
 | Settings | Key, Value | `student_dashboard` (on/off), `semester_start`, `semester_end`, `scan_open_minutes_before` |
 
+To cancel check-in from the web, open `/teacher` → **งดเช็คชื่อ / วันหยุด**, then choose a date or date range and a section
+(or all sections). The page adds the row to the Calendar tab. The same card removes it.
+
 Rules: a scan after `LateAfter` (e.g. 09:46:00 for 09:45) is late. Two lates count as one absence.
 Scans are accepted from `scan_open_minutes_before` minutes before the start until the end of class.
 Other scans are listed under "รอตรวจสอบ" on the teacher dashboard.

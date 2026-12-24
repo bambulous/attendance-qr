@@ -252,6 +252,55 @@ function rosterImportCard(model, section) {
     </script>`;
 }
 
+// Card for cancelling class (no check-in) by date. Rows are stored in the Calendar tab.
+function noClassCard(model, section, flash) {
+  const { semStart, semEnd } = model.settings;
+  const options = model.sections.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  const rows = model.cancels.slice().sort((a, b) => a.date.localeCompare(b.date)).map(c => `
+          <tr>
+            <td>${esc(thaiDate(c.date))}</td>
+            <td>${esc(c.section || 'ทุกกลุ่มเรียน')}</td>
+            <td>${esc(c.type)}</td>
+            <td>${esc(c.note)}</td>
+            <td><form method="POST" action="/teacher/no-class" onsubmit="return confirm('ยกเลิกการงดเช็คชื่อวันนี้? คาบเรียนจะกลับมา และผู้ที่ไม่ได้สแกนจะถูกนับว่าขาด')">
+              <input type="hidden" name="mode" value="remove">
+              <input type="hidden" name="back" value="${esc(section)}">
+              <input type="hidden" name="section" value="${esc(c.section)}">
+              <input type="hidden" name="from" value="${esc(c.date)}">
+              <button type="submit" class="btn small ghost">ยกเลิก</button>
+            </form></td>
+          </tr>`).join('');
+  return `<div class="card" id="noclass">
+      <details${flash && flash.noClass ? ' open' : ''}>
+        <summary style="cursor:pointer"><h2 style="display:inline">งดเช็คชื่อ / วันหยุด</h2>
+          <span class="muted"> · คลิกเพื่อเปิด/ปิด</span></summary>
+        <p class="muted" style="margin:10px 0 12px">วันที่งดเช็คชื่อจะไม่นับเป็นคาบเรียน และไม่นับขาด
+          ถ้างดวันเดียว ให้เว้นช่อง "ถึงวันที่" ว่างไว้</p>
+        <form method="POST" action="/teacher/no-class">
+          <input type="hidden" name="mode" value="add">
+          <input type="hidden" name="back" value="${esc(section)}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px;align-items:end">
+            <div><label for="ncFrom">วันที่</label>
+              <input type="date" id="ncFrom" name="from" required min="${semStart}" max="${semEnd}"></div>
+            <div><label for="ncTo">ถึงวันที่ (ไม่บังคับ)</label>
+              <input type="date" id="ncTo" name="to" min="${semStart}" max="${semEnd}"></div>
+            <div><label for="ncSection">กลุ่มเรียน</label>
+              <select id="ncSection" name="section"><option value="">ทุกกลุ่มเรียน</option>${options}</select></div>
+            <div><label for="ncType">ประเภท</label>
+              <select id="ncType" name="type"><option value="หยุด">วันหยุด</option><option value="งดสอน">งดสอน</option></select></div>
+            <div><label for="ncNote">หมายเหตุ (ไม่บังคับ)</label>
+              <input type="text" id="ncNote" name="note" maxlength="200"></div>
+            <div style="margin-bottom:16px"><button type="submit" class="btn full">งดเช็คชื่อ</button></div>
+          </div>
+        </form>
+        ${rows ? `<div class="scroll"><table>
+          <thead><tr><th>วันที่</th><th>กลุ่มเรียน</th><th>ประเภท</th><th>หมายเหตุ</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>` : '<p class="muted">ยังไม่มีวันที่งดเช็คชื่อ</p>'}
+      </details>
+    </div>`;
+}
+
 function renderTeacherDashboard(model, sectionName, flash) {
   const section = model.sections.includes(sectionName) ? sectionName : model.sections[0];
   const tabs = model.sections.map(s =>
@@ -339,6 +388,8 @@ function renderTeacherDashboard(model, sectionName, flash) {
         <tbody>${daily}</tbody>
       </table></div>` : '<p class="muted">ยังไม่มีคาบเรียน</p>'}
     </div>
+
+    ${noClassCard(model, section, flash)}
 
     <div class="card" id="late">
       <details${flash && flash.late ? ' open' : ''}>
