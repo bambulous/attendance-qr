@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General English Midterm</title>
+<meta name="claude:search" content="A midterm practice quiz for General English students, in Thai and English. Learners answer multiple-choice and true/false questions on vocabulary, grammar, reactions and reading, and see a Thai explanation for every answer. Progress shows as a yellow pencil-coloured answer sheet with one bubble per question. Also known as an English exam review, grammar quiz or flashcard drill.">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1c20);--ink:light-dark(#22242a,#f3f1ea);--soft:light-dark(#5d6069,#b3b3b6);--line:light-dark(#d9d9dc,#44464e);--card:light-dark(#f5f5f4,#282a30);
+--top:light-dark(#ffc91f,#3a2f08);--topink:light-dark(#22242a,#ffe9a6);--btn:light-dark(#22242a,#ffc91f);--btnink:light-dark(#fff,#22242a);--mark:light-dark(#ffe48a,#6a5310);
+--ok:light-dark(#0f6b43,#7fdcae);--okbg:light-dark(#dff4e8,#143a2a);--no:light-dark(#b3263a,#ff9dab);--nobg:light-dark(#fde5e9,#48202a);--miss:light-dark(#f26d85,#f26d85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Anuphan,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+.nar{max-width:760px;margin:auto;padding:0 16px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:0}h3{font-size:18px;line-height:1.35;margin:0}p{margin:0}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:2px solid currentColor;border-radius:10px;min-height:46px;padding:8px 16px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid light-dark(#2563eb,#8ab4ff);outline-offset:2px}
+button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:disabled{opacity:.45;cursor:default}
+header{background:var(--top);color:var(--topink);padding:clamp(28px,5vw,56px) 0}
+header .in{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){header .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;font-size:15px;font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:2px solid var(--topink);border-radius:10px;overflow:hidden}
+.seg label{position:relative;text-align:center;padding:9px 4px;min-height:46px;cursor:pointer;font-weight:600}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--topink);color:light-dark(#ffc91f,#22242a)}
+.seg label:has(:focus-visible){outline:3px solid light-dark(#2563eb,#8ab4ff);outline-offset:-5px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>.go{flex:1 1 190px}
+.sheet{padding:32px 0 56px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:15px;margin:6px 0 10px;align-items:center}.key span{display:inline-flex;gap:7px;align-items:center}
+.t{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+@media(min-width:820px){.t{grid-template-columns:260px minmax(0,1fr) auto;gap:24px;align-items:center}.t details{grid-column:1/-1}}
+.t small{color:var(--soft);font-size:15px}
+.bs{display:flex;flex-wrap:wrap;gap:5px}
+.b{width:17px;height:17px;border-radius:50%;border:1.5px solid light-dark(#a3a5ad,#74767f);display:inline-block;flex:none}
+.b.y{background:var(--ink);border-color:var(--ink)}.b.n{background:var(--miss);border-color:var(--miss)}
+details{font-size:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px;width:fit-content}
+.sum{background:var(--card);border-radius:10px;padding:14px 16px}.sum p+p{margin-top:5px}
+.bar{position:sticky;top:0;background:var(--top);color:var(--topink);z-index:2;padding:10px 0}
+.bar .nar{display:flex;align-items:center;gap:14px;justify-content:space-between}.bar button{min-height:44px;padding:4px 14px}
+.pg{height:6px;background:light-dark(#0002,#fff2);margin-top:10px}.pg i{display:block;height:100%;background:var(--topink)}
+main{padding:24px 0 120px}
+.tag{color:var(--soft);font-size:15px;margin-bottom:10px}
+.psg{background:var(--card);border-radius:12px;padding:18px;margin-bottom:20px;max-height:46vh;overflow:auto}.psg h3{margin-bottom:6px}.psg p+p{margin-top:10px}
+.q{font-size:clamp(20px,3.4vw,24px);line-height:1.5;font-weight:500;margin-bottom:20px}.q div+div{margin-top:4px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px solid currentColor;height:1em}.fill{background:var(--mark);border-radius:4px;padding:0 5px;font-weight:600}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:500;width:100%}
+.op:disabled{opacity:1}.op b{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:15px}
+.op span{flex:1}.op em{font-style:normal;font-size:14px;font-weight:600;flex:none}
+@media(hover:hover){.op:not(:disabled):hover{border-color:var(--ink)}}
+.op.sel{border-color:var(--ink);background:var(--mark)}.op.sel b{background:var(--ink);color:var(--bg)}
+.op.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.op.no{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.ex{margin-top:20px;background:var(--card);border-radius:12px;padding:16px 18px}.ex h3.ok{color:var(--ok)}.ex h3.no{color:var(--no)}.ex p{margin-top:6px}.ex strong,.w strong,.sum strong{background:var(--mark);border-radius:4px;padding:0 4px}
+.ft{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px))}.ft .nar{display:flex;gap:10px}.ft .go{flex:1}
+.res{background:var(--top);color:var(--topink);padding:36px 0}.num{font-size:clamp(64px,16vw,112px);font-weight:700;line-height:1}.num small{font-size:.4em;font-weight:600}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:14px}.tb i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--card);overflow:hidden}.tb i i{display:block;height:100%;background:var(--ink)}
+.w{padding:18px 0;border-top:1px solid var(--line)}.w .q{font-size:18px;margin-bottom:8px}.w p{margin-top:4px}
+.sec{margin-top:36px}
+</style></head><body>
+<div id="home">
+<header><div class="in"><div><h1>General English Midterm</h1><p><span id="total"></span> ข้อ ใน 8 หัวข้อ มีคำอธิบายทุกข้อ</p><p id="done"></p></div>
+<div><fieldset><legend>จำนวนข้อต่อรอบ</legend><div class="seg" id="ns"></div></fieldset>
+<fieldset><legend>การเฉลย</legend><div class="seg" id="ms"></div></fieldset>
+<div class="row"><button class="go" id="start">เริ่มฝึกรวมทุกหัวข้อ</button><button id="fix" hidden></button><button id="resume" hidden></button></div></div></div></header>
+<section class="sheet"><div class="in"><h2>กระดาษคำตอบของคุณ</h2>
+<div class="key"><span><i class="b y"></i>ตอบถูกล่าสุด</span><span><i class="b n"></i>ตอบผิดล่าสุด</span><span><i class="b"></i>ยังไม่ได้ทำ</span></div>
+<div id="topics"></div>
+<p style="color:var(--soft);font-size:15px;margin:20px 0 12px">ความคืบหน้าเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p><div class="row"><button id="clear">ลบความคืบหน้า</button><button id="keep" hidden>ยกเลิก</button></div></div></section>
+</div>
+<div id="quiz" hidden><div class="bar"><div class="nar"><strong id="pos"></strong><span id="score"></span><button id="quit">พักไว้ก่อน</button></div><div class="pg"><i id="pg"></i></div></div>
+<main><div class="nar"><p class="tag" id="tag"></p><div class="psg" id="psg" tabindex="0" hidden></div><div class="q" id="q"></div><div class="ops" id="ops"></div><div id="ex" aria-live="polite"></div></div></main>
+<div class="ft" id="ft"><div class="nar"><button id="back" hidden>ย้อนกลับ</button><button class="go" id="next">ข้อต่อไป</button></div></div></div>
+<div id="result" hidden></div>
+<script type="text/plain" id="bank">
+#act
+go hiking|Tom loves walking for several hours in the mountains. He often ___ with his friends at weekends.|goes hiking|goes sailing|plays in a band|goes surfing|**go hiking** คือการเดินป่าหรือเดินบนภูเขาเป็นระยะทางไกล คำใบ้คือ walking และ mountains
+go hiking|We walked through the forest for five hours and saw a waterfall. We ___.|went hiking|went sailing|went surfing|played on a team|เดินในป่าหลายชั่วโมงคือ **go hiking** รูปอดีตคือ went hiking
+go hiking|You need good walking boots and a map if you want to ___.|go hiking|go sailing|play in a band|go surfing|รองเท้าเดินป่าและแผนที่เป็นอุปกรณ์ของ **go hiking**
+go hiking|Which activity is best for someone who enjoys walking in nature?|Going hiking|Playing in a band|Going sailing|Playing on a team|กิจกรรมที่เป็นการเดินในธรรมชาติคือ **hiking**
+rock climbing|Jane is afraid of heights, so she never wants to try ___.|rock climbing|sailing|swimming|running|**rock climbing** คือการปีนหน้าผา เกี่ยวข้องกับความสูง จึงตรงกับ afraid of heights
+rock climbing|Mark uses ropes and a helmet to go up a high cliff. He enjoys ___.|rock climbing|surfing|sailing|playing in a band|เชือก หมวกนิรภัย และหน้าผาสูง (cliff) เป็นคำใบ้ของ **rock climbing**
+rock climbing|You need strong hands and arms to pull yourself up the rock. This sport is ___.|rock climbing|sailing|hiking|surfing|การใช้มือและแขนดึงตัวขึ้นไปบนหินคือ **rock climbing**
+go sailing|We spent the morning on a boat with a big sail. We really enjoyed ___.|sailing|hiking|climbing|playing in a band|**sailing** คือการแล่นเรือใบ คำใบ้คือ boat และ sail
+go sailing|My parents get seasick easily, so they don't enjoy ___.|sailing|rock climbing|hiking|playing basketball|seasick แปลว่าเมาเรือ จึงสัมพันธ์กับ **sailing**
+go sailing|There is no wind today, so our boat can't move. We can't ___.|go sailing|go hiking|play in a band|go rock climbing|เรือใบต้องใช้ลม เมื่อไม่มีลมจึง **go sailing** ไม่ได้
+go surfing|Ben loves riding waves on a board. His favourite activity is ___.|surfing|hiking|rock climbing|going on a safari|การใช้กระดานโต้คลื่นคือ **surfing**
+go surfing|We need a surfboard if we want to go ___.|surfing|hiking|sailing|climbing|surfboard คือกระดานโต้คลื่น ใช้สำหรับ **surfing**
+go surfing|The waves are big today. Let's take our boards and ___.|go surfing|go hiking|go on a safari|play in a band|คลื่นใหญ่ (waves) และกระดาน (boards) เป็นคำใบ้ของ **go surfing**
+play in a band|My brother plays the guitar with three other musicians. He ___.|plays in a band|goes hiking|goes sailing|plays on a team|กลุ่มนักดนตรีที่เล่นด้วยกันคือ band จึงใช้ **play in a band**
+play in a band|Nina is a singer, and her friends play the drums and the guitar. They ___ together.|play in a band|play on a team|go surfing|go on a safari|นักร้อง กลอง และกีตาร์ เป็นคำใบ้ของวงดนตรี จึงใช้ **play in a band**
+play in a band|A: What do you do in your free time?¶B: I ___. We have a concert next Friday.|play in a band|play on a team|go hiking|go sailing|concert คือการแสดงดนตรี จึงตรงกับ **play in a band**
+play on a team|Basketball is not an individual sport. You usually ___.|play on a team|play in a band|go sailing|go hiking|บาสเกตบอลเป็นกีฬาประเภททีม จึงใช้ **play on a team**
+play on a team|Lisa plays volleyball with five other girls. They have a match on Sunday. She ___.|plays on a team|plays in a band|goes surfing|goes rock climbing|วอลเลย์บอลและ match เป็นคำใบ้ของกีฬา จึงใช้ **play on a team** ส่วน band ใช้กับดนตรี
+play on a team|Our coach says we must work together to win. We ___.|play on a team|play in a band|go on a safari|fly in a plane|coach คือผู้ฝึกสอนกีฬา จึงตรงกับ **play on a team**
+go on a safari|During our trip to Africa, we saw lions, elephants and zebras in the wild. We ___.|went on a safari|went surfing|went rock climbing|played on a team|**go on a safari** คือการเดินทางไปชมสัตว์ป่า
+go on a safari|I want to take photos of wild animals in Kenya. I want to ___.|go on a safari|go sailing|play in a band|go surfing|การไปถ่ายภาพสัตว์ป่าในแอฟริกาคือ **go on a safari**
+go on a safari|Which activity is about watching wild animals?|Going on a safari|Going surfing|Playing on a team|Rock climbing|**safari** คือการเดินทางเพื่อชมสัตว์ป่าในธรรมชาติ
+fly in a plane|Dan is nervous at the airport because he has never ___ before.|flown in a plane|gone hiking|played in a band|gone surfing|คำใบ้คือ airport จึงใช้ **fly in a plane** และหลัง has never ต้องใช้ V3 คือ flown
+fly in a plane|It takes twelve hours to go from Bangkok to London if you ___.|fly in a plane|go hiking|go surfing|play on a team|การเดินทางระหว่างประเทศใน 12 ชั่วโมงต้อง **fly in a plane**
+go + V-ing|We usually go ___ at the beach on Saturdays.|surfing|surf|surfed|to surfing|หลัง go ที่ใช้กับกิจกรรม ให้ใช้ V-ing คือ **go surfing**
+go + V-ing|They want to go ___ in the mountains next month.|hiking|hike|hiked|to hiking|ใช้ **go + V-ing** กับกิจกรรม จึงเป็น go hiking
+#pp
+Have you ever + V3|___ you ever ___ to South Korea?|Have / been|Did / been|Has / been|Do / went|ถามประสบการณ์โดยไม่ระบุเวลา ใช้ **Have you ever + V3** และ V3 ของ be คือ been
+Have you ever + V3|___ you ever ___ rock climbing?|Have / tried|Has / tried|Have / try|Are / tried|ประธาน you ใช้ have และตามด้วย V3 จึงเป็น **Have you ever tried**
+Have you ever + V3|___ your sister ever ___ a prize?|Has / won|Have / won|Has / win|Is / won|your sister เป็นเอกพจน์ จึงใช้ **Has** และ V3 ของ win คือ won
+Have you ever + V3|Have you ever ___ in a plane?|flown|flew|fly|flying|หลัง have ใช้ V3 กริยานี้ผันเป็น fly, flew, **flown**
+Have you ever + V3|Have you ever ___ hiking?|gone|went|go|going|หลัง have ใช้ V3 กริยานี้ผันเป็น go, went, **gone**
+Have you ever + V3|Which sentence is correct?|Have you ever seen a famous person?|Have you ever saw a famous person?|Did you ever seen a famous person?|Has you ever see a famous person?|หลัง have ต้องใช้ V3 และ V3 ของ see คือ **seen**
+Have you ever + V3|Which question asks about life experience with no exact time?|Have you ever met a famous person?|Did you meet a famous person yesterday?|When did you meet a famous person?|Are you meeting a famous person now?|**Have you ever + V3** ใช้ถามประสบการณ์ในชีวิตโดยไม่ระบุเวลา
+have never + V3|I ___ rock climbing before. I would like to try it one day.|have never tried|never try|didn't never try|am never trying|สิ่งที่ไม่เคยทำจนถึงปัจจุบัน ใช้ **have never + V3**
+have never + V3|Emma ___ a competition before. She hopes to win her first prize this weekend.|has never won|have never won|doesn't won|hasn't never win|Emma เป็นเอกพจน์ จึงใช้ **has never + V3** คือ has never won
+have never + V3|My grandparents ___ in a plane. They always travel by train.|have never flown|has never flown|have never flew|are never flown|grandparents เป็นพหูพจน์ จึงใช้ have และ V3 ของ fly คือ **flown**
+have never + V3|Paul ___ on a safari, but he wants to go one day.|has never been|have never been|has never be|is never been|ประธานเอกพจน์ใช้ **has never** ตามด้วย V3 คือ been
+have never + V3|Which sentence is correct?|I have never gone surfing.|I have never went surfing.|I has never gone surfing.|I am never gone surfing.|โครงสร้างที่ถูกคือ **I have never + V3** และ V3 ของ go คือ gone
+have / has|She ___ tried rock climbing three times.|has|have|is|did|She เป็นเอกพจน์ จึงใช้ **has + V3**
+have / has|They ___ been to Japan twice.|have|has|are|did|They เป็นพหูพจน์ จึงใช้ **have + V3**
+have / has|My brother ___ Japan three times.|has visited|visited yesterday|have visited|did visited|บอกจำนวนครั้งโดยไม่ระบุเวลา ใช้ Present Perfect และ My brother ใช้ **has visited**
+short answer|A: Have you ever flown in a plane?¶B: Yes, ___.|I have|I did|I was|I do|คำถามขึ้นต้นด้วย Have you จึงตอบสั้นว่า **Yes, I have.**
+short answer|A: Has Anna ever played in a band?¶B: No, ___.|she hasn't|she didn't|she isn't|she haven't|คำถามขึ้นต้นด้วย Has จึงตอบสั้นว่า **No, she hasn't.**
+short answer|A: Did you visit your grandparents last weekend?¶B: Yes, ___.|I did|I have|I was|I do|คำถามขึ้นต้นด้วย Did จึงตอบสั้นว่า **Yes, I did.**
+short answer|A: Have your friends ever gone sailing?¶B: Yes, ___.|they have|they did|they are|they has|คำถามขึ้นต้นด้วย Have และประธานคือ they จึงตอบว่า **Yes, they have.**
+V2 + finished time|Sarah ___ to Singapore last year.|went|has gone|has been|goes|**last year** เป็นเวลาในอดีตที่จบแล้ว จึงใช้ Past Simple คือ went
+V2 + finished time|We ___ our grandparents last weekend.|visited|have visited|visit|have visit|**last weekend** เป็นอดีตที่จบแล้ว จึงใช้ V2 คือ visited
+V2 + finished time|I ___ a famous singer yesterday.|met|have met|meet|has met|**yesterday** ระบุเวลาชัดเจน จึงใช้ V2 คือ met
+V2 + finished time|She ___ lost when she was a child.|got|has got|gets|has gotten|**when she was a child** เป็นช่วงเวลาที่จบแล้ว จึงใช้ V2 คือ got
+V2 + finished time|They ___ a prize two weeks ago.|won|have won|win|has won|**ago** ใช้กับ Past Simple จึงเป็น won
+V2 + finished time|He ___ surfing for the first time in 2023.|went|has gone|goes|has been|**in 2023** เป็นปีที่จบแล้ว จึงใช้ V2 คือ went
+Did + V1|A: ___ you go hiking during your holiday last month?¶B: Yes. We went hiking twice.|Did|Have|Has|Do|**last month** ระบุเวลาในอดีต จึงใช้ Did + ประธาน + V1
+Did + V1|A: When ___ you ___ to Chiang Mai?¶B: I went there in April.|did / go|have / been|have / gone|do / went|ถามว่าไปเมื่อไร จึงใช้ Past Simple คือ **When did you go**
+Did + V1|Did you ___ your homework yesterday?|do|did|done|doing|หลัง Did ใช้กริยาช่องที่ 1 เสมอ จึงเป็น **do**
+Did + V1|___ Peter ___ the match last Sunday?|Did / win|Did / won|Has / won|Does / won|**last Sunday** ใช้ Did และกริยาหลัก V1 คือ win
+Did + V1|I ___ sailing last summer because the weather was bad.|didn't go|didn't went|haven't gone|don't go|ปฏิเสธในอดีตใช้ **didn't + V1** จึงเป็น didn't go
+experience or time?|I ___ to Japan. I ___ there in 2022.|have been / went|went / have been|have been / have gone|has been / went|ประโยคแรกบอกประสบการณ์ จึงใช้ **have been** ประโยคที่สองระบุปี จึงใช้ **went**
+experience or time?|A: Have you ever ___ sushi?¶B: Yes. I ___ it last week.|tried / tried|try / have tried|tried / have tried|trying / tried|Have you ever ใช้ V3 คือ tried และ **last week** ใช้ V2 คือ tried
+experience or time?|A: Have you ever been on a safari?¶B: Yes, I have. I ___ on one last December.|went|have been|have gone|go|คำตอบระบุ **last December** จึงเปลี่ยนเป็น Past Simple คือ went
+experience or time?|Which sentence is correct?|I visited Phuket last month.|I have visited Phuket last month.|I visit Phuket last month.|I have visit Phuket last month.|เมื่อมี **last month** ให้ใช้ Past Simple ห้ามใช้ Present Perfect
+experience or time?|Which time expression can complete this sentence? "She graduated from college ___."|last year|ever|never|next year|graduated เป็น Past Simple จึงใช้กับเวลาในอดีตที่จบแล้ว คือ **last year**
+#life
+graduate from college|Peter finished all his university courses and received his degree. He ___.|graduated from college|left home|got engaged|had an accident|เรียนจบและได้รับปริญญาคือ **graduate from college**
+graduate from college|After four years of study, Mai will finally ___ in June.|graduate from college|have an accident|get engaged|meet someone famous|เรียนครบสี่ปีแล้วจบการศึกษาคือ **graduate from college**
+graduate from college|My parents took many photos of me in my cap and gown. I had just ___.|graduated from college|left home|won a prize|had an accident|cap and gown คือชุดครุยและหมวก จึงหมายถึง **graduate from college**
+get engaged|Anna said "yes" when her boyfriend asked her to marry him. They are now ___.|engaged|graduated|famous|independent|เมื่อตอบรับคำขอแต่งงาน ทั้งคู่จะ **get engaged** คือหมั้นกัน
+get engaged|He gave her a ring and asked, "Will you marry me?" She said yes. They ___.|got engaged|got married|left home|won a prize|การขอแต่งงานและตอบรับคือการหมั้น (**get engaged**) ยังไม่ใช่การแต่งงาน
+get engaged|Which event usually happens before a couple gets married?|They get engaged.|They have an accident.|They win a prize.|They graduate from college.|โดยทั่วไปคู่รักจะ **get engaged** (หมั้น) ก่อน แล้วจึง get married
+get married|After being engaged for a year, the couple plans to ___ in December.|get married|win a prize|leave home|graduate|หลังจากหมั้นแล้ว เหตุการณ์ต่อมาคือ **get married**
+get married|We went to a beautiful wedding last Saturday. My cousin ___.|got married|got engaged|left home|had an accident|wedding คืองานแต่งงาน จึงใช้ **get married**
+get married|They became husband and wife in 2020. They ___ in 2020.|got married|got engaged|graduated|got lost|เป็นสามีภรรยากันแล้ว จึงหมายถึง **got married**
+leave home|Mike wants to become more independent, so he plans to ___ and rent his own apartment.|leave home|get engaged|meet someone famous|win a prize|ออกไปเช่าที่พักอยู่เองคือ **leave home**
+leave home|I moved out of my parents' house when I was eighteen. I ___.|left home|got married|had an accident|graduated from college|ย้ายออกจากบ้านพ่อแม่คือ **leave home** รูปอดีตคือ left home
+leave home|Sue still lives with her parents. She hasn't ___ yet.|left home|won a prize|met someone famous|had an accident|ยังอยู่กับพ่อแม่ แปลว่ายังไม่ได้ **leave home**
+have an accident|Tom fell off his motorbike and broke his arm. He ___.|had an accident|won a prize|got engaged|left home|ตกรถและแขนหักคือประสบอุบัติเหตุ (**have an accident**)
+have an accident|Please drive slowly in the rain. I don't want you to ___.|have an accident|get married|win a prize|leave home|ขับรถช้า ๆ เพื่อไม่ให้ **have an accident**
+have an accident|Two cars hit each other on the highway. The drivers ___.|had an accident|got engaged|met someone famous|graduated from college|รถชนกันคืออุบัติเหตุ จึงใช้ **had an accident**
+meet someone famous|I saw my favourite actor at a café and talked to him. I ___.|met someone famous|won a prize|got married|had an accident|นักแสดงเป็นคนมีชื่อเสียง จึงใช้ **meet someone famous**
+meet someone famous|Everyone knows this singer. Yesterday she shook my hand! I ___.|met someone famous|left home|got engaged|visited a tourist attraction|ได้พบนักร้องที่ทุกคนรู้จักคือ **meet someone famous**
+visit a tourist attraction|We went to see the Eiffel Tower in Paris. We ___.|visited a tourist attraction|left home|won a prize|got engaged|หอไอเฟลเป็นสถานที่ท่องเที่ยว จึงใช้ **visit a tourist attraction**
+visit a tourist attraction|Thousands of travellers come to see this old temple every day. It is a ___.|tourist attraction|life event|voting age|fashion trend|สถานที่ที่นักท่องเที่ยวมาชมคือ **tourist attraction**
+win a prize|Kim came first in the singing competition and received 10,000 baht. She ___.|won a prize|had an accident|left home|got married|ได้ที่หนึ่งและได้รับเงินรางวัลคือ **win a prize**
+win a prize|I'm practising hard because I want to ___ in the photo competition.|win a prize|have an accident|get engaged|leave home|เป้าหมายของการแข่งขันคือ **win a prize**
+win a prize|My painting was the best in the school, so I ___ a prize.|won|win|winned|winning|เหตุการณ์จบแล้วในอดีต ใช้ V2 ของ win คือ **won** ไม่ใช่ winned
+V2 of life events|She ___ engaged last month.|got|get|gets|getting|last month ใช้ V2 ของ get คือ **got** จึงเป็น got engaged
+V2 of life events|He ___ home when he was twenty.|left|leave|leaved|leaving|เหตุการณ์ในอดีตใช้ V2 ของ leave คือ **left** ไม่ใช่ leaved
+#react
+good news|A: I won first prize in the singing competition!¶B: ___! Congratulations!|That's fantastic|That's too bad|Don't worry|Why me|**That's fantastic!** ใช้แสดงความยินดีกับข่าวดี
+good news|A: I graduated from college yesterday!¶B: ___! Well done!|That's awesome|That's too bad|Never mind|Don't give up|**That's awesome!** แปลว่าสุดยอด ใช้ตอบข่าวดี
+good news|A: My sister is getting married next month!¶B: ___!|That's fantastic|That's too bad|Don't give up|I hope you're right|การแต่งงานเป็นข่าวดี จึงตอบว่า **That's fantastic!**
+good news|Your friend says, "I passed all my exams!" What is the best reply?|That's awesome!|That's too bad.|Don't give up.|I hope you're right.|สอบผ่านเป็นข่าวดี จึงตอบว่า **That's awesome!**
+surprise|A: I met my favourite actor at the airport yesterday!¶B: ___! I can't believe it!|No way|That's too bad|Never mind|Don't give up|**No way!** ใช้แสดงความประหลาดใจ สอดคล้องกับ I can't believe it
+surprise|A: My grandfather is 80, and he goes surfing every day.¶B: ___! Really?|No way|That's too bad|Don't give up|I hope you're right|เรื่องที่ไม่น่าเชื่อตอบว่า **No way!** คำใบ้คือ Really?
+surprise|What does "No way!" mean in this conversation?¶A: I saw a lion on my street!¶B: No way!|I'm very surprised.|I'm very sorry.|You can do it.|I'm not going.|**No way!** แสดงความประหลาดใจ แปลว่า จริงเหรอ หรือ ไม่น่าเชื่อ
+lucky|A: I got two free tickets to the concert!¶B: ___! I wish I could go too.|Lucky you|That's too bad|Don't give up|Why me|**Lucky you!** ใช้เมื่ออีกฝ่ายโชคดี คำใบ้คือ I wish I could go too
+lucky|A: My boss gave me a free trip to Phuket!¶B: ___! I have to work all week.|Lucky you|That's too bad|Don't give up|I'm sure you can do it|อีกฝ่ายได้เที่ยวฟรี จึงตอบว่า **Lucky you!**
+lucky|A: I found 500 baht in my old jacket this morning.¶B: ___!|Lucky you|That's too bad|Don't give up|Everything will be OK|พบเงินโดยไม่คาดคิดคือโชคดี จึงตอบว่า **Lucky you!**
+bad news|A: I lost my phone on the bus this morning.¶B: ___. I hope you find it.|That's too bad|Lucky you|That's awesome|That's fantastic|**That's too bad.** ใช้ตอบเมื่อได้ยินข่าวร้าย
+bad news|A: I had an accident and broke my leg.¶B: ___. I hope you feel better soon.|That's too bad|Lucky you|That's fantastic|That's awesome|อุบัติเหตุเป็นข่าวร้าย จึงตอบว่า **That's too bad.**
+bad news|A: We didn't win the match yesterday.¶B: Oh, ___.|that's too bad|that's awesome|lucky you|that's fantastic|แพ้การแข่งขันเป็นข่าวร้าย จึงตอบว่า **That's too bad.**
+bad news|Your friend says, "My trip was cancelled." What is the best reply?|That's too bad.|Lucky you!|That's awesome!|Absolutely.|การเดินทางถูกยกเลิกเป็นข่าวร้าย จึงตอบว่า **That's too bad.**
+encourage|A: I'm worried that I won't pass the exam.¶B: Keep studying. ___.|Don't give up|That's too bad|No way|Lucky you|**Don't give up.** แปลว่าอย่ายอมแพ้ ใช้ให้กำลังใจ
+encourage|A: Do you think I should try again?¶B: ___. Don't give up.|Absolutely|Lucky you|No way|That's too bad|**Absolutely.** แปลว่าแน่นอน ใช้ตอบรับและให้กำลังใจร่วมกับ Don't give up
+encourage|A: I can't find a job.¶B: ___.|I'm sure everything will be OK|Lucky you|That's awesome|That's fantastic|เมื่ออีกฝ่ายมีปัญหา ให้กำลังใจด้วย **I'm sure everything will be OK.**
+encourage|A: This speech is so difficult. I'm really nervous.¶B: ___. You have practised a lot.|I'm sure you can do it|That's too bad|Lucky you|I hope you're right|**I'm sure you can do it.** แปลว่าฉันมั่นใจว่าคุณทำได้ ใช้ให้กำลังใจ
+encourage|A: I've had a terrible month.¶B: ___. Just wait and see.|Things will get better soon|Lucky you|That's fantastic|No way|**Things will get better soon.** แปลว่าอะไร ๆ จะดีขึ้นในไม่ช้า ใช้ให้กำลังใจ
+encourage|Which sentence gives encouragement?|I'm sure you can do it.|That's too bad.|I can't find a job.|I lost my phone.|การให้กำลังใจคือการบอกว่าอีกฝ่ายทำได้ จึงเป็น **I'm sure you can do it.**
+I hope you're right|A: I think things will get better soon.¶B: ___.|I hope you're right|That's too bad|Lucky you|No way|**I hope you're right.** แปลว่าหวังว่าคุณจะพูดถูก ใช้ตอบเมื่อมีคนให้กำลังใจ
+I hope you're right|A: I can't find a job.¶B: I'm sure everything will be OK.¶A: ___.|I hope you're right|Lucky you|That's too bad|Congratulations|A กำลังมีปัญหา และตอบรับกำลังใจของ B ด้วย **I hope you're right.**
+I hope you're right|A: Don't worry. You will pass the exam.¶B: Thanks. ___.|I hope you're right|That's too bad|Lucky you|Don't give up|B ยังไม่แน่ใจ แต่หวังให้เป็นตามที่ A พูด จึงตอบว่า **I hope you're right.**
+#pc
+was / were + V-ing|At eight o'clock last night, we ___ a film. It finished at ten.|were watching|watched|are watching|was watching|เวลาสองทุ่มหนังยังฉายอยู่ จึงใช้ Past Continuous และ we ใช้ **were**
+was / were + V-ing|My mother ___ at six o'clock yesterday evening. Dinner wasn't ready yet.|was cooking|were cooking|is cooking|has cooked|กำลังทำอาหารอยู่ ณ เวลาหนึ่งในอดีต และประธานเอกพจน์ใช้ **was + V-ing**
+was / were + V-ing|They ___ for the bus at 7 a.m. yesterday.|were waiting|was waiting|are waiting|were wait|They ใช้ **were** ตามด้วย V-ing คือ were waiting
+was / were + V-ing|What ___ you ___ at nine o'clock last night?|were / doing|was / doing|are / doing|did / doing|ประธาน you ใช้ **were** และตามด้วย V-ing
+was / were + V-ing|I ___ TV at that time. I was asleep.|wasn't watching|weren't watching|don't watch|am not watching|ปฏิเสธของ I ใช้ **wasn't + V-ing**
+was / were + V-ing + when|I ___ home when it suddenly started to rain.|was walking|were walking|am walking|have walked|กำลังเดินอยู่แล้วฝนเริ่มตก เหตุการณ์ที่ดำเนินอยู่ใช้ **was walking**
+was / were + V-ing + when|We ___ TV when the electricity went out.|were watching|was watching|watch|have watched|กำลังดูโทรทัศน์อยู่ตอนไฟดับ และ we ใช้ **were watching**
+was / were + V-ing + when|The students ___ for the bus when it started to rain.|were waiting|was waiting|are waiting|have waited|กำลังรอรถอยู่ก่อนฝนตก และ students เป็นพหูพจน์ จึงใช้ **were waiting**
+was / were + V-ing + when|We ___ lunch when our teacher called us.|were having|was having|are having|have had|กำลังกินอาหารอยู่ตอนครูโทรมา จึงใช้ **were having**
+was / were + V-ing + when|Tim ___ his motorbike when he had an accident.|was riding|were riding|is riding|has ridden|กำลังขี่อยู่แล้วเกิดอุบัติเหตุ และ Tim ใช้ **was riding**
+was / were + V-ing + when|The baby ___ when the doorbell rang, so it woke her up.|was sleeping|were sleeping|is sleeping|sleeps|ทารกกำลังหลับอยู่ตอนกริ่งดัง จึงใช้ **was sleeping**
+V2 = short event|When I ___ the classroom, the teacher was talking to the students.|entered|entering|enter|have entered|การเข้าห้องเป็นเหตุการณ์สั้นที่เกิดแทรก จึงใช้ V2 คือ **entered**
+V2 = short event|The phone ___ while I was taking a shower.|rang|rings|ringing|has rung|โทรศัพท์ดังเป็นเหตุการณ์สั้นที่แทรกเข้ามา จึงใช้ V2 คือ **rang**
+V2 = short event|The lights ___ while we were watching a movie.|went out|go out|going out|have gone out|ไฟดับเป็นเหตุการณ์สั้นที่แทรกเข้ามา จึงใช้ V2 คือ **went out**
+V2 = short event|We were playing football when it ___ to rain.|started|starts|starting|has started|ฝนเริ่มตกเป็นเหตุการณ์แทรก หลัง when จึงใช้ V2 คือ **started**
+V2 = short event|She was cooking when she ___ her hand.|burned|burns|burning|has burned|มือโดนความร้อนเป็นเหตุการณ์สั้น จึงใช้ V2 คือ **burned**
+V2 = short event|I was reading a book when my friend ___.|arrived|arrives|arriving|has arrived|เพื่อนมาถึงเป็นเหตุการณ์สั้นที่แทรกเข้ามา จึงใช้ V2 คือ **arrived**
+V2 = short event|He ___ his keys while he was running in the park.|lost|loses|losing|has lost|ทำกุญแจหายเป็นเหตุการณ์ที่เกิดแทรก จึงใช้ V2 คือ **lost**
+while + was / were + V-ing|While Dad ___ dinner, Mum was setting the table.|was cooking|were cooking|cooks|has cooked|หลัง while ใช้เหตุการณ์ที่กำลังดำเนินอยู่ และ Dad ใช้ **was cooking**
+while + was / were + V-ing|While they ___ on the beach, they saw a large boat.|were walking|was walking|have walked|are walking|กำลังเดินอยู่แล้วเห็นเรือ และ they ใช้ **were walking**
+while + was / were + V-ing|I met an old friend while I ___ in the market.|was shopping|were shopping|am shopping|have shopped|หลัง while ใช้ Past Continuous และ I ใช้ **was shopping**
+while + was / were + V-ing|Someone took my bag while we ___ in the sea.|were swimming|was swimming|are swimming|have swum|หลัง while ใช้ Past Continuous และ we ใช้ **were swimming**
+two actions together|While my sister was studying, I ___ a movie on my phone.|was watching|were watching|am watching|have watched|สองกิจกรรมเกิดพร้อมกันในอดีต ใช้ Past Continuous ทั้งคู่ และ I ใช้ **was watching**
+two actions together|While Mum was cooking, I ___ my homework.|was doing|were doing|am doing|have done|สองเหตุการณ์กำลังเกิดพร้อมกัน จึงใช้ **was doing**
+two actions together|While the teacher ___, the students ___ notes.|was talking / were taking|were talking / was taking|is talking / were taking|was talk / were take|เกิดพร้อมกันทั้งคู่ teacher ใช้ **was** และ students ใช้ **were**
+two actions together|I was cleaning the kitchen while my brothers ___ the car.|were washing|was washing|are washing|have washed|เกิดพร้อมกัน และ my brothers เป็นพหูพจน์ จึงใช้ **were washing**
+choose the pair|I ___ a shower when the phone ___.|was taking / rang|took / was ringing|was taking / rings|am taking / rang|เหตุการณ์ยาวใช้ **was taking** เหตุการณ์สั้นที่แทรกใช้ **rang**
+choose the pair|We ___ a movie when the lights ___.|were watching / went out|watched / were going out|was watching / went out|were watching / go out|กำลังดูหนังใช้ **were watching** และไฟดับใช้ **went out**
+choose the pair|The rain ___ while they ___ for the bus.|started / were waiting|was starting / waited|started / was waiting|starts / were waiting|เหตุการณ์สั้นใช้ **started** และหลัง while ใช้ **were waiting**
+choose the pair|She ___ her leg while she ___ in the mountains.|broke / was hiking|was breaking / hiked|broke / were hiking|breaks / was hiking|ขาหักเป็นเหตุการณ์สั้นใช้ **broke** และกำลังเดินป่าใช้ **was hiking**
+when or while?|The lights went out ___ we were having dinner.|while|during|until|ever|ตามด้วย were having ซึ่งเป็นเหตุการณ์ที่ดำเนินอยู่ จึงใช้ **while** ส่วน during ต้องตามด้วยคำนาม
+when or while?|Which sentence is correct?|I was sleeping when my phone rang.|I slept when my phone was ring.|I was sleep when my phone rang.|I sleeping when my phone was ringing.|โครงสร้างที่ถูกคือ **Past Continuous + when + Past Simple**
+when or while?|Which sentence is correct?|The phone rang while I was cooking.|The phone rang while I cooking.|The phone ring while I was cooking.|The phone was rang while I was cook.|โครงสร้างที่ถูกคือ **Past Simple + while + Past Continuous**
+#issue
+climate change|Rising temperatures and changes in weather patterns are examples of ___.|climate change|celebrity news|fashion trends|voting age|อุณหภูมิและรูปแบบอากาศที่เปลี่ยนไปคือ **climate change**
+climate change|Which issue is most directly connected with rising sea levels and melting ice?|Climate change|Celebrity news|Fashion trends|School uniforms|น้ำแข็งละลายและระดับน้ำทะเลสูงขึ้นเป็นผลของ **climate change**
+climate change|Summers are hotter now than fifty years ago, and there are more big storms. Scientists say this is because of ___.|climate change|junk food|the voting age|celebrity news|อากาศร้อนขึ้นและพายุมากขึ้นเกี่ยวข้องกับ **climate change**
+climate change|Planting trees and using less electricity can help us fight ___.|climate change|fashion trends|school uniforms|encouragement|ปลูกต้นไม้และลดการใช้ไฟฟ้าช่วยลดปัญหา **climate change**
+electric cars|Vehicles that use electricity instead of petrol are called ___.|electric cars|school uniforms|fashion trends|voting ages|รถที่ใช้ไฟฟ้าแทนน้ำมันคือ **electric cars**
+electric cars|My uncle never goes to a petrol station. He charges his car at home. He has an ___.|electric car|expensive uniform|accident|unhealthy diet|ชาร์จรถที่บ้านและไม่เติมน้ำมันคือ **electric car**
+electric cars|Many people buy ___ because they want cleaner air in the city.|electric cars|junk food|celebrity news|school uniforms|รถที่ช่วยลดควันในเมืองคือ **electric cars**
+voting age|In many countries, people must reach a certain age before they can vote. This is called the ___.|voting age|fashion trend|school uniform|celebrity news|อายุขั้นต่ำที่มีสิทธิเลือกตั้งคือ **voting age**
+voting age|You can choose the government when you are eighteen. In this country, the ___ is eighteen.|voting age|fashion trend|climate change|school uniform|อายุที่เลือกตั้งได้คือ **voting age**
+voting age|Some people think 16-year-olds should be able to vote. They want to lower the ___.|voting age|climate change|junk food|electric car|ต้องการให้คนอายุน้อยลงมีสิทธิ จึงเป็นการลด **voting age**
+fashion trends|These trousers were popular ten years ago, and now everyone is wearing them again. This is a ___.|fashion trend|voting age|climate change|school uniform|การแต่งตัวที่กำลังได้รับความนิยมคือ **fashion trend**
+fashion trends|Jin always buys the newest style of clothes and shoes. She follows ___.|fashion trends|climate change|the voting age|going vegan|ซื้อเสื้อผ้าแบบใหม่ล่าสุดคือการตาม **fashion trends**
+fashion trends|This year, big jackets and white shoes are very popular. This sentence is about ___.|fashion trends|junk food|electric cars|encouragement|เสื้อผ้าและรองเท้าที่เป็นที่นิยมคือ **fashion trends**
+celebrity news|My sister always reads stories about singers, actors and famous people. She loves ___.|celebrity news|school uniforms|electric cars|climate change|ข่าวเกี่ยวกับนักร้องและนักแสดงคือ **celebrity news**
+celebrity news|"Famous Actor Gets Married in Italy!" This headline is an example of ___.|celebrity news|climate change|a school uniform|the voting age|พาดหัวข่าวเรื่องนักแสดงคือ **celebrity news**
+celebrity news|I don't care about the private lives of famous people, so I never read ___.|celebrity news|fashion trends|electric cars|school uniforms|เรื่องส่วนตัวของคนดังคือ **celebrity news**
+school uniforms|My school requires everyone to wear the same shirt, trousers and shoes. We have to wear ___.|school uniforms|fashion trends|electric cars|junk food|เสื้อผ้าที่โรงเรียนกำหนดให้สวมเหมือนกันคือ **school uniforms**
+school uniforms|Students at this school can wear anything they like. They don't have to wear ___.|school uniforms|celebrity news|junk food|climate change|สวมอะไรก็ได้ แปลว่าไม่ต้องสวม **school uniforms**
+school uniforms|Every student wears a white shirt and a blue skirt or blue trousers. This is their ___.|school uniform|fashion trend|voting age|encouragement|ชุดที่นักเรียนทุกคนใส่เหมือนกันคือ **school uniform**
+junk food|Hamburgers, chips and sugary snacks can be examples of ___.|junk food|going vegan|climate change|encouragement|อาหารที่มีคุณค่าทางโภชนาการต่ำคือ **junk food**
+junk food|The doctor told him to stop eating ___ because it has too much fat, salt and sugar.|junk food|vegetables|fruit|school uniforms|อาหารที่มีไขมัน เกลือ และน้ำตาลสูงคือ **junk food**
+junk food|Our school shop now sells fruit instead of crisps and sweets. It no longer sells ___.|junk food|electric cars|celebrity news|healthy food|ขนมกรุบกรอบและลูกอมคือ **junk food**
+going vegan|Lisa has stopped eating meat, eggs and dairy products. She is ___.|going vegan|going hiking|getting engaged|going sailing|การงดผลิตภัณฑ์จากสัตว์ทุกชนิดคือ **going vegan**
+going vegan|I don't eat anything that comes from animals. I decided on ___ last year.|going vegan|eating junk food|playing on a team|getting married|ไม่กินสิ่งที่มาจากสัตว์คือ **going vegan**
+going vegan|Which meal is suitable for someone who is going vegan?|Rice with vegetables and tofu|A cheese pizza|A chicken salad|An egg sandwich|**vegan** ไม่กินเนื้อสัตว์ ไข่ และนม จึงเหลือข้าวกับผักและเต้าหู้
+encouragement|My friend was nervous before her presentation, so I gave her some ___.|encouragement|climate change|junk food|voting age|give someone **encouragement** แปลว่าให้กำลังใจ
+encouragement|"You can do it! Don't give up!" These words are examples of ___.|encouragement|celebrity news|bad news|a fashion trend|คำพูดที่ให้กำลังใจคือ **encouragement**
+encouragement|I wanted to stop, but my teacher's kind words helped me continue. I needed that ___.|encouragement|accident|uniform|voting age|คำพูดที่ช่วยให้ทำต่อไปได้คือ **encouragement**
+#te
+too + adjective|This bag is ___ heavy for me to carry.|too|enough|too many|too much|**too + adjective** แปลว่ามากเกินไป จึงเป็น too heavy
+too + adjective|This course is ___ difficult for me. I can't understand the lessons.|too|enough|too many|too much|difficult เป็น adjective จึงใช้ **too** นำหน้า
+too + adjective|It's ___ hot to play outside today. Let's stay inside.|too|enough|too many|too much|hot เป็น adjective จึงใช้ **too hot**
+too + adjective|These trousers are ___ short. I need a longer pair.|too|enough|too much|too many|short เป็น adjective จึงใช้ **too short**
+too + adjective|I don't like this game because the players are ___ competitive.|too|enough|too much|too many|competitive เป็น adjective จึงใช้ **too competitive**
+too + adjective|The soup is ___. I can't eat it yet.|too hot|hot enough|too much hot|enough hot|ร้อนเกินจนเกิดปัญหา ใช้ **too + adjective** คือ too hot
+too + adjective|He is only ten. He is ___ to drive a car.|too young|young enough|too much young|too many young|อายุน้อยเกินไปจึงขับรถไม่ได้ ใช้ **too young**
+adjective + enough|My little brother isn't tall ___ to ride this rollercoaster.|enough|too|too much|too many|enough วางหลัง adjective จึงเป็น **tall enough**
+adjective + enough|The water isn't warm ___ to swim in.|enough|too|too much|many|enough วางหลัง adjective จึงเป็น **warm enough**
+adjective + enough|The room is big ___ for twenty students.|enough|too|too much|too many|enough วางหลัง adjective จึงเป็น **big enough**
+adjective + enough|I'm not strong ___ to lift this box.|enough|too|too many|too much|enough วางหลัง adjective จึงเป็น **strong enough**
+adjective + enough|She is eighteen, so she is old ___ to vote.|enough|too|too much|too many|อายุถึงเกณฑ์แล้ว ใช้ **old enough**
+adjective + enough|Your English is ___ to get this job. Don't worry!|good enough|enough good|too much good|too many good|ลำดับที่ถูกคือ **adjective + enough** คือ good enough
+adjective + enough|I can't reach the shelf. I'm not ___.|tall enough|enough tall|too much tall|too many tall|ลำดับที่ถูกคือ **tall enough** ห้ามใช้ enough tall
+too many + plural noun|There are ___ people in this small room. We need a bigger room.|too many|too much|enough|too|people เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too many + plural noun|There are ___ cars on the road during rush hour.|too many|too much|too|much enough|cars เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too many + plural noun|This class has 60 students. There are ___ students.|too many|too much|too|enough of|students เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too many + plural noun|I can't close my bag because I have ___ books in it.|too many|too much|too|enough many|books เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too many + plural noun|He made ___ mistakes, so he didn't pass the test.|too many|too much|too|many enough|mistakes เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too many + plural noun|I ate ___ cookies, and now my stomach hurts.|too many|too much|too|enough many|cookies เป็นคำนามนับได้พหูพจน์ จึงใช้ **too many**
+too much + uncountable noun|I put ___ sugar in my coffee. Now it's extremely sweet.|too much|too many|enough|too|sugar เป็นคำนามนับไม่ได้ จึงใช้ **too much**
+too much + uncountable noun|David ate ___ food at the party, so he doesn't want dinner.|too much|too many|too|enough many|food ในบริบทนี้เป็นคำนามนับไม่ได้ จึงใช้ **too much**
+too much + uncountable noun|There is ___ salt in this soup. I can't eat it.|too much|too many|too|many|salt เป็นคำนามนับไม่ได้ จึงใช้ **too much**
+too much + uncountable noun|I have ___ work this week, so I can't go out with you.|too much|too many|too|many|work ที่แปลว่างานเป็นคำนามนับไม่ได้ จึงใช้ **too much**
+too much + uncountable noun|He spends ___ time on his phone. He never talks to us.|too much|too many|too|many|time ในที่นี้เป็นคำนามนับไม่ได้ จึงใช้ **too much**
+too much + uncountable noun|She spent ___ money on clothes, and now she can't pay her rent.|too much|too many|too|many|money เป็นคำนามนับไม่ได้ จึงใช้ **too much**
+enough + noun|We don't have ___ time to finish the project today.|enough|too|too many|many enough|enough วางหน้าคำนาม จึงเป็น **enough time**
+enough + noun|I can't buy this phone. I don't have ___.|enough money|money too|too money|too many money|เงินไม่พอ ใช้ **enough + noun** คือ enough money
+enough + noun|There isn't ___ food for everyone. We need to buy more.|enough|too|too many|many|อาหารไม่พอ ใช้ **enough food**
+enough + noun|There aren't ___ chairs. Two people have to stand.|enough|too|too much|much|เก้าอี้ไม่พอ ใช้ **enough** หน้าคำนาม
+enough + noun|We have ___ eggs to make a cake, so we don't need to go shopping.|enough|too|too much|much|มีไข่พอแล้ว จึงใช้ **enough eggs** ส่วน too much ใช้กับ eggs ไม่ได้
+much or many?|There are ___ books and ___ work this term.|too many / too much|too much / too many|too / too much|too many / too|books นับได้ใช้ **too many** และ work นับไม่ได้ใช้ **too much**
+much or many?|Which phrase is correct?|too much salt|too many salt|too salt|salt too many|salt นับไม่ได้ จึงใช้ **too much salt**
+much or many?|Which phrase is correct?|too many students|too much students|too students|students too much|students นับได้พหูพจน์ จึงใช้ **too many students**
+position of enough|Which sentence is correct?|I'm not strong enough to lift it.|I'm not enough strong to lift it.|I'm not strong too to lift it.|I'm not too much strong to lift it.|enough วางหลัง adjective คือ **strong enough**
+position of enough|Which sentence is correct?|I don't have enough time.|I don't have time too.|I don't have too many time.|I don't have many enough time.|enough วางหน้าคำนาม คือ **enough time**
+position of enough|The box is ___ for me. I'm not ___ to lift it.|too heavy / strong enough|heavy enough / too strong|too much heavy / strong enough|too heavy / enough strong|กล่องหนักเกินไปใช้ **too heavy** และแข็งแรงไม่พอใช้ **strong enough**
+position of enough|Which sentence has the same meaning as "He is too young to vote"?|He isn't old enough to vote.|He is old enough to vote.|He isn't young enough to vote.|He is too old to vote.|**too young** แปลว่าเด็กเกินไป ความหมายเท่ากับ **not old enough**
+#read
+cats:main idea|What is this text mainly about?|Why cats are good pets for busy people|How to train a dog|Why cats sleep during the day|Where to buy a pet|ทุกย่อหน้าอธิบายว่าแมวเหมาะกับคนที่มีเวลาน้อย ประโยคแรกบอก **main idea** ไว้ชัดเจน
+cats:specific information|Why does Ploy leave water and food for her cat in the morning?|Because she works all day|Because her cat is sick|Because she is on holiday|Because her cat doesn't like people|หลักฐานคือ "She **works all day**, so she leaves food and water"
+cats:specific information|How long do many cats sleep each day?|More than twelve hours|About four hours|Exactly eight hours|Less than six hours|หลักฐานคือ "many cats sleep for **more than twelve hours** a day"
+cats:NOT question|According to the text, which is NOT a reason to have a cat?|Cats protect the house.|Cats don't need to be walked.|Cats clean themselves.|Cats can stay in a small apartment.|คำถามแบบ NOT ให้หาข้อที่ไม่มีในบทอ่าน บทอ่านไม่ได้กล่าวว่าแมว **protect the house**
+cats:vocabulary in context|In the text, "quiet" is closest in meaning to ___.|not noisy|not clean|very large|very hungry|ประโยคถัดไปบอกว่าเพื่อนบ้านไม่บ่นเรื่องเสียง (noise) จึงเดาได้ว่า quiet คือ **not noisy**
+cats:inference|What can we understand about dogs from this text?|They usually need more of their owner's time than cats.|They are more beautiful than cats.|They sleep more than cats.|They can't live with people.|บทอ่านบอกว่าแมวไม่ต้องพาเดิน แต่สุนัขต้องพาเดินทุกวัน จึงอนุมานได้ว่าสุนัข **ใช้เวลาเจ้าของมากกว่า**
+cats:true / false|Cats require daily walks.|False|True|หลักฐานคือ "Cats **do not need** to be walked" ข้อความจึงเป็น False
+cats:true / false|Ploy lives in a small apartment.|True|False|หลักฐานคือ "Ploy lives in **a small apartment** in Bangkok" ข้อความจึงเป็น True
+cats:true / false|The text says that cats never need care.|False|True|บทอ่านบอกว่าแมวยังต้องการอาหาร น้ำ และความรัก ข้อความจึงเป็น False
+north:main idea|What is the main idea of this text?|Climate change brings both new chances and problems to the village.|Everyone in the village wants to leave.|Fishing is easy when the ice melts.|Fruits and vegetables are too expensive.|บทอ่านกล่าวถึงทั้งผลดี (ปลูกอาหารได้) และผลเสีย (ล่าสัตว์ยาก บ้านเสียหาย)
+north:cause and effect|Why can people in the village grow vegetables now?|Because the weather is warmer|Because they bought new boats|Because there is more ice|Because fishing is easier|เหตุและผลคือ climate change ทำให้ **warmer weather** จึงปลูกอาหารได้
+north:cause and effect|What happens because the ice melts?|Fishing and hunting become more difficult.|People catch more fish than before.|The winters become colder.|The houses become stronger.|หลักฐานคือ "the ice melts early, so **fishing and hunting are more difficult**"
+north:cause and effect|Why are some homes damaged?|The frozen ground under them is melting.|People grow food inside them.|Hunters use them in summer.|They are too close to the city.|หลักฐานคือ "The **frozen ground is melting** too, and this has damaged some homes"
+north:specific information|What does Nuka want to study?|Climatology|Fishing|Cooking|Fashion|หลักฐานคือ "She wants to study **climatology**" ซึ่งแปลว่าภูมิอากาศวิทยา
+north:specific information|What job did Nuka apply for?|A job at a weather station|A job on a fishing boat|A job at a school|A job in a restaurant|หลักฐานคือ "she **applied for a job at a weather station**"
+north:NOT question|Which is NOT mentioned as an effect of climate change in the village?|People have stopped going to school.|People can grow vegetables.|Hunting is more difficult.|Some homes are damaged.|บทอ่านไม่ได้กล่าวถึงการหยุดเรียน ข้ออื่นมีหลักฐานในบทอ่านทั้งหมด
+north:vocabulary in context|In the text, "damaged" means ___.|broken or made worse|built again|sold to someone|made warmer|พื้นดินใต้บ้านละลาย บ้านจึงเสียหาย **damage** แปลว่าสร้างความเสียหาย
+north:vocabulary in context|"Climatology" is the study of ___.|climate and weather patterns|fish and boats|old houses|famous people|ในบทอ่าน Nuka อยากเข้าใจว่าทำไมอากาศเปลี่ยน คำว่า climatology มาจาก **climate**
+north:inference|What does the writer want to say about the village?|The change helps in some ways, but it also hurts their culture.|Climate change is only good for the village.|Vegetables are better than fish.|Young people don't care about the village.|ผู้เขียนกล่าวถึงผลดีก่อน แล้วบอกว่าการล่าสัตว์และตกปลาเป็นส่วนหนึ่งของ **culture** ที่กำลังได้รับผลกระทบ
+north:true / false|Fifty years ago, the people in the village grew a lot of vegetables.|False|True|หลักฐานคือ "Fifty years ago, it was **too cold to grow food**" ข้อความจึงเป็น False
+north:true / false|Fishing and hunting are part of the village's culture.|True|False|หลักฐานคือ "Fishing and hunting are **an important part of their culture**" ข้อความจึงเป็น True
+north:true / false|The ice melts later in the year than before.|False|True|หลักฐานคือ "the ice melts **early**" ไม่ใช่ช้าลง ข้อความจึงเป็น False
+band:main idea|What is the best title for this text?|A Bad Night with a Good Ending|How to Learn the Guitar|My Holiday in Chiang Mai|A Famous Singer's Life|เรื่องเริ่มจากไฟดับระหว่างแสดง แต่จบด้วยการได้รางวัล จึงตรงกับ **bad night, good ending**
+band:specific information|What was the band doing when the lights went out?|They were playing their second song.|They were waiting for a bus.|They were having dinner.|They were driving home.|หลักฐานคือ "We **were playing our second song** when the lights went out"
+band:specific information|Who told the band not to give up?|Their teacher|A famous singer|Beam's mother|The bus driver|หลักฐานคือ "**Our teacher** shouted, 'Don't give up!'"
+band:NOT question|Which did NOT happen that night?|The band left the stage and went home.|The lights went out.|People used their phones as lights.|The band won a prize.|วงไม่ได้กลับบ้าน แต่เล่นต่อโดยไม่ใช้ไมโครโฟน ข้ออื่นเกิดขึ้นจริงในเรื่อง
+band:vocabulary in context|In the text, "nervous" means ___.|worried|hungry|bored|angry|ก่อนหน้านั้นบอกว่ามือสั่นและไม่เคยแสดงต่อหน้าคนจำนวนมาก จึงเดาได้ว่า nervous คือ **worried**
+band:inference|What is the message of this story?|Don't give up when there is a problem.|Never play music at night.|Winning is easy.|Phones are bad for concerts.|วงเจอปัญหาแต่เล่นต่อและได้รางวัล ข้อคิดคือ **อย่ายอมแพ้**
+band:cause and effect|Why did the people in the audience turn on their phones?|To give the band some light|To call the police|To take a taxi|To read the news|หลักฐานคือ "turned on their phones **to give us some light**" เพราะไฟดับ
+band:true / false|Beam had played for a big audience many times before that night.|False|True|หลักฐานคือ "We had **never** played for so many people" ข้อความจึงเป็น False
+band:true / false|The band won second prize.|True|False|หลักฐานคือ "we **won second prize**" ข้อความจึงเป็น True
+food:main idea|What is this text mainly about?|A student who changed her eating habits|A new restaurant near the college|How to cook a hamburger|Why vegetables are expensive|บทอ่านเล่าว่า Fah เปลี่ยนจาก junk food มาเป็นอาหารที่ดีขึ้น
+food:cause and effect|Why was Fah often tired in class?|She ate too much junk food and didn't sleep enough.|She worked in a restaurant.|She walked to college every day.|She studied too many languages.|หลักฐานคือ "She ate **too much junk food** and she did not get **enough sleep**"
+food:specific information|What does Fah eat for lunch now?|Rice with vegetables|A hamburger|Chips and cola|Nothing|หลักฐานคือ "she brings **rice with vegetables** from home"
+food:NOT question|What has Fah NOT done?|Gone vegan|Stopped buying cola|Started cooking|Brought lunch from home|หลักฐานคือ "She is **not going vegan**, because she still likes eggs and fish"
+food:vocabulary in context|In the text, "habit" means something that you ___.|do regularly|buy once|eat for dinner|don't understand|ประโยคก่อนหน้าบอกว่าเธอทำแบบนี้ every day จึงเดาได้ว่า habit คือสิ่งที่ **ทำเป็นประจำ**
+food:inference|What does the writer probably think?|Small changes can make a big difference.|Everyone should go vegan.|Junk food is good for students.|Changing is impossible.|Fah เปลี่ยนทีละอย่างแล้วสุขภาพดีขึ้น ผู้เขียนจึงสื่อว่า **การเปลี่ยนเล็กน้อยได้ผลมาก**
+food:true / false|Fah changed everything in one day.|False|True|หลักฐานคือ "She changed **one thing each week**" ข้อความจึงเป็น False
+food:true / false|Fah has more energy now.|True|False|หลักฐานคือ "Now she has **more energy**" ข้อความจึงเป็น True
+</script>
+<script>
+{
+// Each bank line: teaching point | question | correct answer | wrong answers | explanation. ¶ = new line, ___ = gap.
+// Saved progress uses topic + position, so add new questions at the END of a topic.
+const T={act:['Activities & experiences','กิจกรรมและประสบการณ์',['**go hiking** เดินป่า, **go surfing** โต้คลื่น, **go sailing** แล่นเรือ','**rock climbing** ปีนหน้าผา, **go on a safari** ไปชมสัตว์ป่า','**play on a team** ใช้กับกีฬา, **play in a band** ใช้กับดนตรี','**fly in a plane** โดยสารเครื่องบิน']],
+pp:['Present Perfect / Past Simple','ประสบการณ์ หรือ อดีตที่จบแล้ว',['**have / has + V3** บอกประสบการณ์ ไม่ระบุเวลา','**Have you ever + V3?** เคย...ไหม, **have never + V3** ไม่เคย','**V2** ใช้กับอดีตที่จบแล้ว เช่น yesterday, last week, in 2022, when I was','**Did + ประธาน + V1** ใช้ถามเรื่องในอดีตที่ระบุเวลา']],
+life:['Life events','เหตุการณ์สำคัญในชีวิต',['**get engaged** หมั้น, **get married** แต่งงาน, **leave home** ออกไปใช้ชีวิตเอง','**graduate from college** จบมหาวิทยาลัย, **win a prize** ได้รับรางวัล','**have an accident** ประสบอุบัติเหตุ, **meet someone famous** พบคนมีชื่อเสียง','**visit a tourist attraction** เที่ยวสถานที่ท่องเที่ยว']],
+react:['Reactions & encouragement','การตอบรับและการให้กำลังใจ',['ข่าวดี: **That’s fantastic! That’s awesome!**','ประหลาดใจ: **No way!** อีกฝ่ายโชคดี: **Lucky you!**','ข่าวร้าย: **That’s too bad.**','ให้กำลังใจ: **Don’t give up. Things will get better soon. I’m sure you can do it.**','ตอบรับกำลังใจ: **I hope you’re right.**']],
+pc:['Past Simple / Past Continuous','เหตุการณ์สั้น หรือ กำลังดำเนินอยู่',['**V2** เหตุการณ์ที่เกิดขึ้นและจบลง','**was / were + V-ing** เหตุการณ์ที่กำลังดำเนินอยู่ในอดีต','**was / were + V-ing + when + V2** กำลังทำอยู่ แล้วมีเหตุการณ์แทรก','**V2 + while + was / were + V-ing** เหตุการณ์แทรกขณะกำลังทำ','สองเหตุการณ์พร้อมกัน ใช้ **was / were + V-ing** ทั้งคู่']],
+issue:['Current issues & trends','ประเด็นและกระแสปัจจุบัน',['**climate change** การเปลี่ยนแปลงสภาพภูมิอากาศ, **electric cars** รถยนต์ไฟฟ้า','**voting age** อายุที่มีสิทธิเลือกตั้ง, **school uniforms** เครื่องแบบนักเรียน','**fashion trends** กระแสแฟชั่น, **celebrity news** ข่าวดารา','**junk food** อาหารคุณค่าต่ำ, **going vegan** กินแบบวีแกน','**encouragement** การให้กำลังใจ']],
+te:['Too & enough','มากเกินไป หรือ เพียงพอ',['**too + adjective** เช่น too difficult','**adjective + enough** เช่น strong enough','**too much + นามนับไม่ได้** เช่น too much salt','**too many + นามพหูพจน์** เช่น too many students','**enough + noun** เช่น enough time']],
+read:['Reading','ทักษะการอ่าน',['**Main idea** เรื่องโดยรวมเกี่ยวกับอะไร','**NOT question** หาข้อที่ไม่ได้เกิดขึ้นหรือไม่มีในบทอ่าน','**Vocabulary in context** ดูประโยคก่อนและหลังเพื่อเดาความหมาย','**Inference** ผู้เขียนต้องการสื่ออะไร','**True / False** ตัดสินจากหลักฐานในบทอ่าน ไม่ใช้ความรู้ส่วนตัว']]};
+const P={cats:['Pets for Busy People','Cats are great pets for busy people. Cats do not need to be walked, but dogs need a walk every day. Cats also clean themselves, and many cats sleep for more than twelve hours a day.','Ploy lives in a small apartment in Bangkok with her cat, Mali. She works all day, so she leaves food and water for Mali in the morning. Mali is very quiet. The neighbours never complain about noise.','Of course, cats still need food, water and love. But if you have little free time, a cat may be the right pet for you.'],
+north:['A Village in the North','Nuka lives in a small village in the far north. Fifty years ago, it was too cold to grow food there. Today, because of climate change, the weather is warmer. People can grow vegetables such as potatoes in their gardens.','But there are problems too. Fishing and hunting are an important part of their culture. Now the ice melts early, so fishing and hunting are more difficult and dangerous. The frozen ground is melting too, and this has damaged some homes.','Nuka wants to understand why the environment is changing. She wants to study climatology. Last month, she applied for a job at a weather station.'],
+band:['The Night the Lights Went Out','My name is Beam, and I play in a band with three friends. Last month, we were in a music competition. We had never played for so many people. My hands were shaking, and I was very nervous.','We were playing our second song when the lights went out. The microphones stopped working. Our teacher shouted, "Don\'t give up!" Then the people in the audience turned on their phones to give us some light.','We finished the song without microphones, and everyone sang with us. That night, we won second prize. It was the best night of my life.'],
+food:['Small Changes','Last year, Fah was often tired in class. She ate too much junk food and she did not get enough sleep. She bought a hamburger and a cola every day. It was a bad habit.','One day she decided to change. She changed one thing each week. First, she stopped buying cola. Then she learned to cook. Now she brings rice with vegetables from home for lunch.','She is not going vegan, because she still likes eggs and fish. But she eats much less junk food. Now she has more energy, and her grades are better too.']};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const Q=[],by={};let k='',n=0;
+for(const l of $('bank').textContent.trim().split('\n')){if(l[0]==='#'){k=l.slice(1);n=0;continue}
+ const a=l.split('|'),x={id:k+n++,k,p:a[0],q:a[1],a:a[2],o:a.slice(2,-1),e:a.at(-1)};
+ if(k==='read'){const i=x.p.indexOf(':');x.ps=x.p.slice(0,i);x.p=x.p.slice(i+1)}Q.push(x);by[x.id]=x}
+const load=(n,d)=>{try{return JSON.parse(localStorage.getItem(n))??d}catch{return d}},save=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
+let rec=load('gem-rec',{}),set=load('gem-set',{n:20,m:'now'}),S=load('gem-run',null);
+if(S&&!(Array.isArray(S.l)&&S.l.length&&S.l.every(x=>by[x.id])))S=null;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rank=a=>mix(a).sort((x,y)=>w(x)-w(y)),w=x=>rec[x.id]===0?0:rec[x.id]===undefined?1:2;
+const missed=()=>Q.filter(x=>rec[x.id]===0);
+function pick(max){ // balanced across topics, missed and new questions first
+ const g=mix(Object.keys(T)).map(k=>{let a=rank(Q.filter(x=>x.k===k));if(k==='read'){const f=a[0].ps;a=[...a.filter(x=>x.ps===f),...a.filter(x=>x.ps!==f)]}return a}),r=[];
+ while(r.length<max&&g.some(a=>a.length))for(const a of g)if(a.length&&r.length<max)r.push(a.shift());return r}
+function drill(){ // every missed question plus up to two others on the same point
+ const m=missed(),s=new Set(m);for(const x of m)rank(Q.filter(y=>y.k===x.k&&y.p===x.p&&!s.has(y))).slice(0,2).forEach(y=>s.add(y));return[...s]}
+function begin(a){a=mix(a);const r=a.filter(x=>x.ps);a=[...a.filter(x=>!x.ps),...Object.keys(P).flatMap(p=>r.filter(x=>x.ps===p))];
+ S={i:0,m:set.m,l:a.map(x=>({id:x.id,o:x.o.length===2?['True','False']:mix(x.o),c:null}))};save('gem-run',S);show('quiz')}
+function show(v){for(const i of['home','quiz','result'])$(i).hidden=i!==v;v==='home'?home():v==='quiz'?ask():0;scrollTo(0,0)}
+const seg=(id,name,o)=>{$(id).innerHTML=o.map(([v,t])=>`<label><input type="radio" id="${name}-${v}" name="${name}" value="${v}" ${String(set[name])===String(v)?'checked':''}>${t}</label>`).join('');
+ $(id).onchange=e=>{set[name]=name==='n'?+e.target.value:e.target.value;save('gem-set',set)}};
+const sum=k=>`<div class="sum">${T[k][2].map(s=>`<p>${bold(s)}</p>`).join('')}</div>`;
+function home(){const ok=Q.filter(x=>rec[x.id]===1).length,m=missed().length;$('total').textContent=Q.length;
+ $('done').textContent=ok||m?`ตอบถูกแล้ว ${ok} ข้อ เหลือ ${Q.length-ok} ข้อ`:'';
+ $('fix').hidden=!m;$('fix').textContent=`ทวนเรื่องที่พลาด (${m} ข้อ)`;$('resume').hidden=!S;if(S)$('resume').textContent=`ทำต่อ ข้อ ${S.i+1} จาก ${S.l.length}`;
+ $('topics').innerHTML=Object.keys(T).map(k=>{const a=Q.filter(x=>x.k===k),c=a.filter(x=>rec[x.id]===1).length;
+ return`<div class="t"><div><h3>${esc(T[k][0])}</h3><small>${T[k][1]}<br>ถูก ${c} จาก ${a.length} ข้อ</small></div><div class="bs" aria-hidden="true">${a.map(x=>`<i class="b ${['n','y'][rec[x.id]]??''}"></i>`).join('')}</div><button data-k="${k}" aria-label="ฝึก ${esc(T[k][0])}">ฝึกหัวข้อนี้</button><details><summary>อ่านสรุปก่อนฝึก</summary>${sum(k)}</details></div>`}).join('')}
+function sent(x,fill){const f=fill?x.a.split(' / '):[];let i=0,g=(x.q.match(/___/g)||[]).length;
+ return x.q.split('¶').map(l=>`<div>${esc(l).replace(/___/g,()=>fill?`<span class="fill">${esc(g>1?f[i++]:x.a)}</span>`:'<span class="gap" role="img" aria-label="ช่องว่าง"></span>')}</div>`).join('')}
+const ltr=i=>'ABCD'[i];
+function ask(){const r=S.l[S.i],x=by[r.id],now=S.m==='now',d=now&&r.c!==null,last=S.i===S.l.length-1;
+ $('pos').textContent=`ข้อ ${S.i+1} จาก ${S.l.length}`;$('score').textContent=now?`ถูก ${S.l.filter(y=>y.c===by[y.id].a).length}`:'เฉลยตอนจบ';
+ $('pg').style.width=(S.i+(d?1:0))/S.l.length*100+'%';$('tag').textContent=T[x.k][0]+(d?' : '+x.p:'');
+ $('psg').hidden=!x.ps;if(x.ps){const h=`<h3>${esc(P[x.ps][0])}</h3>`+P[x.ps].slice(1).map(t=>`<p>${esc(t)}</p>`).join('');if($('psg').dataset.p!==x.ps){$('psg').innerHTML=h;$('psg').dataset.p=x.ps;$('psg').scrollTop=0}}
+ $('q').innerHTML=(x.o.length===2?'<div class="tag">True หรือ False</div>':'')+sent(x,d);
+ $('ops').innerHTML=r.o.map((o,i)=>{const c=d?(o===x.a?'ok':o===r.c?'no':''):o===r.c?'sel':'';
+ return`<button class="op ${c}" data-i="${i}" ${d?'disabled':''} ${now?'':`aria-pressed="${o===r.c}"`}><b>${ltr(i)}</b><span lang="en">${esc(o)}</span>${c==='ok'?'<em>คำตอบที่ถูก</em>':c==='no'?'<em>คำตอบของคุณ</em>':''}</button>`}).join('');
+ $('ex').innerHTML=d?`<div class="ex"><h3 class="${r.c===x.a?'ok':'no'}">${r.c===x.a?'ถูกต้อง':'ยังไม่ถูก ดูคำอธิบายแล้วไปต่อ'}</h3><p>${bold(x.e)}</p><details><summary>ดูสรุปของหัวข้อนี้</summary>${sum(x.k)}</details></div>`:'';
+ $('back').hidden=now||!S.i;$('ft').hidden=now&&!d;$('next').disabled=r.c===null;$('next').textContent=last?'ดูผลคะแนน':'ข้อต่อไป'}
+function answer(i){const r=S.l[S.i],x=by[r.id];if(S.m==='now'&&r.c!==null||!r.o[i])return;r.c=r.o[i];
+ if(S.m==='now'){rec[x.id]=+(r.c===x.a);save('gem-rec',rec)}save('gem-run',S);ask();
+ if(S.m==='now'){$('next').focus({preventScroll:true});$('ex').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else $('ops').children[i].focus()}
+function next(){if(S.l[S.i].c===null)return;if(S.i<S.l.length-1){S.i++;save('gem-run',S);ask();scrollTo(0,0)}else finish()}
+function finish(){const L=S.l,g=L.filter(r=>r.c===by[r.id].a).length,p=g/L.length;
+ if(S.m!=='now'){for(const r of L)rec[r.id]=+(r.c===by[r.id].a);save('gem-rec',rec)}
+ const bad=L.filter(r=>r.c!==by[r.id].a),st={};for(const r of L){const k=by[r.id].k;(st[k]??=[0,0])[1]++;st[k][0]+=r.c===by[r.id].a}
+ const m=p>=.8?['ทำได้ดีมาก คุณจะทำข้อสอบกลางภาคได้ดีแน่ๆ','ทบทวนอีกนิดแล้วไปลุยข้อสอบได้เลย']:p>=.53?['มีลุ้นอยู่ ลองพยายามอีกนิด','บางเรื่องยังสับสนอยู่ อ่านคำอธิบายด้านล่างแล้วทวนอีกรอบ']:['ไม่ไหวเลย ทำซ้ำอีกสัก 10 รอบได้ไหม ถือว่าขอร้อง','ยังมีเวลาก่อน Midterm เริ่มจากเรื่องที่พลาดก่อน'];
+ $('result').innerHTML=`<div class="res"><div class="nar"><div class="num">${g}<small> / ${L.length}</small></div><h2 style="margin:12px 0 4px">${m[0]}</h2><p>${m[1]}</p><div class="row" style="margin-top:20px">${bad.length?'<button class="go" data-a="fix">ทวนเรื่องที่พลาด</button>':''}<button ${bad.length?'':'class="go"'} data-a="new">เริ่มรอบใหม่</button><button data-a="home">กลับหน้าแรก</button></div></div></div>
+ <div class="nar" style="padding-bottom:56px"><div class="sec"><h2>คะแนนแต่ละหัวข้อ</h2>${Object.entries(st).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[c,t]])=>`<div class="tb"><span>${esc(T[k][0])}</span><strong>${c}/${t}</strong><i><i style="width:${c/t*100}%"></i></i></div>`).join('')}</div>
+ ${bad.length?`<div class="sec"><h2 style="margin-bottom:14px">ข้อที่ต้องทบทวน ${bad.length} ข้อ</h2>${bad.map(r=>{const x=by[r.id];return`<div class="w"><p class="tag">${esc(T[x.k][0])} : ${esc(x.p)}${x.ps?' : '+esc(P[x.ps][0]):''}</p><div class="q">${sent(x,1)}</div><p style="color:var(--no)">คำตอบของคุณ: ${esc(r.c)}</p><p style="color:var(--ok)">คำตอบที่ถูก: ${esc(x.a)}</p><p>${bold(x.e)}</p></div>`}).join('')}</div>`:''}</div>`;
+ S=null;save('gem-run',null);show('result')}
+seg('ns','n',[[10,'10'],[20,'20'],[50,'50'],[999,'ทั้งหมด']]);seg('ms','m',[['now','เฉลยทันที'],['end','เฉลยตอนจบ']]);
+$('start').onclick=()=>begin(pick(set.n));$('fix').onclick=()=>begin(drill());$('resume').onclick=()=>show('quiz');$('quit').onclick=()=>show('home');
+$('topics').onclick=e=>{const b=e.target.closest('[data-k]');if(b)begin(rank(Q.filter(x=>x.k===b.dataset.k)).slice(0,set.n))};
+$('ops').onclick=e=>{const b=e.target.closest('.op');if(b)answer(+b.dataset.i)};$('next').onclick=next;$('back').onclick=()=>{S.i--;save('gem-run',S);ask();scrollTo(0,0)};
+$('result').onclick=e=>{const a=e.target.dataset.a;a==='fix'?begin(drill()):a==='new'?begin(pick(set.n)):a==='home'?show('home'):0};
+let sure=false;const ask2=v=>{sure=v;$('clear').textContent=v?'ยืนยันลบความคืบหน้าทั้งหมด':'ลบความคืบหน้า';$('keep').hidden=!v};
+$('clear').onclick=()=>{if(!sure)return ask2(true);rec={};S=null;save('gem-rec',rec);save('gem-run',null);ask2(false);home()};$('keep').onclick=()=>ask2(false);
+addEventListener('keydown',e=>{if($('quiz').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const i='1234'.indexOf(e.key);if(i>=0)answer(i)});
+show(S?'quiz':'home');
+}
+</script></body></html>
